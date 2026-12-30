@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf9">
+  <meta name="description" content="Browse beginner-friendly SQL lessons with practical examples, searchable topics, and self-paced exercises.">
+  <meta name="robots" content="index,follow">
+  <title>SQL Lessons — Query School</title>
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Query School home">
+        <img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo">
+        <span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="lessons.html">Lessons</a>
+        <a href="learning-path.html">Learning path</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="lessons.html">Start learning <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="lessons-section section-wrap" id="lessons">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE CLASSROOM</div><h2>Find your next <em>aha!</em></h2><p>Pick a lesson and learn at your own pace. New topics can be added as the library grows.</p></div>
+        <div class="lesson-count"><strong id="lessonCount">0</strong><span>LESSONS<br>AVAILABLE</span></div>
+      </div>
+      <div class="lesson-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="lessonSearch" type="search" placeholder="Search lessons or topics…" aria-label="Search lessons"></label>
+        <div class="category-filters" id="categoryFilters" aria-label="Filter lessons by category"></div>
+      </div>
+      <div class="progress-strip" id="progressStrip"><span class="progress-icon">✓</span><span><strong id="progressText">Your learning journey starts here.</strong><small id="progressSubtext">Complete a lesson to track your progress on this device.</small></span><span class="progress-count" id="progressCount">0 / 0</span></div>
+      <div class="lesson-grid" id="lessonGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No lessons found</h3><p>Try a different search or category.</p><button class="button button-secondary" id="clearFilters" type="button">Clear filters</button></div>
+    </section>
+  </main>
+  <section class="lesson-view section-wrap" id="lessonView" hidden aria-live="polite">
+    <button class="back-link" id="backToLessons" type="button">← Back to all lessons</button>
+    <div id="lessonContent"></div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="lessons.js" defer></script>
+  <script src="site.js" defer></script>
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A simple place to learn SQL, one query at a time.</p><a href="./" class="back-top">Home ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · SELF-PACED · ALWAYS LEARNING</span></div></footer>
+  <script src="nav.js" defer></script></body>
+</html>
