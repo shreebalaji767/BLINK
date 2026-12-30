@@ -5,6 +5,104 @@
   const status = $("#engineStatus"), meta = $("#resultMeta"), lineNumbers = $("#lineNumbers");
   const challengeSelect = $("#challengeSelect"), checkButton = $("#checkAnswer");
   let db = null, SQL = null;
+  let activeTab = 0;
+  const tabs = [{ name: "query-1.sql", value: editor.value }];
+  let lastOutput = [];
+  let queryHistory = [];
+  let savedSnippets = [];
+
+  const storage = {
+    read(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } },
+    write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { setStatus("Browser storage is unavailable", "error"); } }
+  };
+  queryHistory = storage.read("querySchoolQueryHistory").slice(0, 30);
+  savedSnippets = storage.read("querySchoolSavedSnippets").slice(0, 50);
+
+  function renderTabs() {
+    const host = $("#editorTabs");
+    host.querySelectorAll("[data-tab]").forEach(node => node.remove());
+    tabs.forEach((tab, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "editor-tab" + (index === activeTab ? " active" : "");
+      button.dataset.tab = String(index);
+      button.textContent = tab.name;
+      button.setAttribute("aria-pressed", String(index === activeTab));
+      host.insertBefore(button, $("#addQueryTab"));
+    });
+  }
+  function switchTab(index) {
+    if (!tabs[index]) return;
+    tabs[activeTab].value = editor.value;
+    activeTab = index;
+    editor.value = tabs[index].value;
+    renderTabs();
+    updateLines();
+    editor.focus();
+  }
+  function renderHistory() {
+    const host = $("#queryHistory");
+    if (!host) return;
+    host.replaceChildren();
+    if (!queryHistory.length) { const note=document.createElement("p");note.className="schema-note";note.textContent="Queries you run will appear here.";host.append(note);return; }
+    queryHistory.slice(0, 10).forEach((item, index) => {
+      const row=document.createElement("div");row.className="saved-query";
+      const code=document.createElement("code");code.textContent=item.query;code.title=item.query;
+      const button=document.createElement("button");button.type="button";button.textContent="Load";button.dataset.history=index;
+      row.append(code,button);host.append(row);
+    });
+  }
+  function renderSnippets() {
+    const host = $("#savedSnippets");
+    if (!host) return;
+    host.replaceChildren();
+    if (!savedSnippets.length) { const note=document.createElement("p");note.className="schema-note";note.textContent="Save a query to keep it here.";host.append(note);return; }
+    savedSnippets.forEach((item, index) => {
+      const row=document.createElement("div");row.className="saved-query";
+      const code=document.createElement("code");code.textContent=item.name;code.title=item.query;
+      const group=document.createElement("span");
+      const load=document.createElement("button");load.type="button";load.textContent="Load";load.dataset.snippet=index;
+      const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Delete snippet");remove.dataset.removeSnippet=index;
+      group.append(load,remove);row.append(code,group);host.append(row);
+    });
+  }
+  function rememberQuery(query) {
+    queryHistory.unshift({query, at:Date.now()});
+    queryHistory=queryHistory.slice(0,30);
+    storage.write("querySchoolQueryHistory",queryHistory);
+    renderHistory();
+  }
+  function refreshDatabaseExplorer() {
+    const host=$("#databaseTables");
+    if (!host || !db) return;
+    host.replaceChildren();
+    try {
+      const tables=db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")[0];
+      (tables?.values || []).forEach(([name]) => {
+        const row=document.createElement("div");row.className="database-table-row";
+        const button=document.createElement("button");button.type="button";button.textContent=name;button.dataset.table=name;
+        const info=db.exec("PRAGMA table_info('" + String(name).replace(/'/g,"''") + "')")[0];
+        const small=document.createElement("small");small.textContent=(info?.values.length || 0)+" columns";
+        row.append(button,small);host.append(row);
+      });
+    } catch (error) { host.textContent="Could not read database schema: "+error.message; }
+  }
+  function downloadResultsCsv() {
+    if (!lastOutput.length) return;
+    const quote=value=>{const text=value===null?"":String(value);return /[",\\r\\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;};
+    const parts=[];
+    lastOutput.forEach(result=>{parts.push(result.columns.map(quote).join(","));result.values.forEach(row=>parts.push(row.map(quote).join(",")));});
+    const blob=new Blob(["\\uFEFF"+parts.join("\\r\\n")],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="query-school-results.csv";link.click();URL.revokeObjectURL(url);
+  }
+  function formatSql(value) {
+    const keywords=/\\b(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|FULL JOIN|CROSS JOIN|JOIN|ON|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\\b/gi;
+    let formatted=value.trim().replace(/\\s+/g," ");
+    formatted=formatted.replace(keywords, match => match.toUpperCase());
+    formatted=formatted.replace(/\\s+(FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\\b/gi,"\\n$1");
+    formatted=formatted.replace(/,\\s*/g,",\\n  ").replace(/\\s+ON\\s+/gi,"\\n  ON ");
+    return formatted+";";
+  }
 
   const setup = [
     "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL, score INTEGER NOT NULL);",
@@ -73,7 +171,7 @@
     } catch(error){showMessage("SQL error",error.message||"Check your query and try again.","lab-error");meta.textContent="Query needs attention";setStatus("Query error · edit and try again","error");}
   }
   function updateLines(){const count=editor.value.split("\n").length;lineNumbers.textContent=Array.from({length:count},(_,i)=>i+1).join("\n");lineNumbers.scrollTop=editor.scrollTop;}
-  function makeDatabase(){const next=new SQL.Database();setup.forEach(sql=>next.run(sql));next.run("PRAGMA foreign_keys = ON;");if(db)db.close();db=next;runButton.disabled=false;checkButton.disabled=false;}
+  function makeDatabase(){const next=new SQL.Database();setup.forEach(sql=>next.run(sql));next.run("PRAGMA foreign_keys = ON;");if(db)db.close();db=next;runButton.disabled=false;checkButton.disabled=false;refreshDatabaseExplorer();}
   function normalise(value){return value===null?"<NULL>":String(value);}
   function sameResult(actual, expected){
     if(actual.length!==expected.length)return false;
@@ -90,6 +188,48 @@
     $("#challengeHint").hidden=true;$("#challengeHint").textContent="Hint: "+item.hint;
     $("#challengeFeedback").textContent="Write your query in the editor, run it, then check your answer.";
   }
+  $("#addQueryTab").addEventListener("click",()=>{
+    tabs[activeTab].value=editor.value;
+    if(tabs.length>=8){setStatus("You can keep up to 8 query tabs","error");return;}
+    tabs.push({name:"query-"+(tabs.length+1)+".sql",value:""});
+    switchTab(tabs.length-1);
+  });
+  $("#editorTabs").addEventListener("click",event=>{
+    const tab=event.target.closest("[data-tab]");
+    if(tab)switchTab(Number(tab.dataset.tab));
+  });
+  editor.addEventListener("input",()=>{tabs[activeTab].value=editor.value;});
+  $("#formatQuery").addEventListener("click",()=>{
+    const formatted=formatSql(editor.value);
+    editor.value=formatted;tabs[activeTab].value=formatted;updateLines();editor.focus();
+  });
+  $("#saveSnippet").addEventListener("click",()=>{
+    const query=editor.value.trim();if(!query){setStatus("Write a query before saving it","error");return;}
+    const name=window.prompt("Name this SQL snippet:", "My SQL query");
+    if(name===null)return;
+    savedSnippets.unshift({name:name.trim()||"Untitled query",query});
+    savedSnippets=savedSnippets.slice(0,50);storage.write("querySchoolSavedSnippets",savedSnippets);renderSnippets();
+  });
+  $("#downloadCsv").addEventListener("click",downloadResultsCsv);
+  $("#clearHistory").addEventListener("click",()=>{
+    queryHistory=[];storage.write("querySchoolQueryHistory",queryHistory);renderHistory();
+  });
+  $("#queryHistory").addEventListener("click",event=>{
+    const button=event.target.closest("[data-history]");if(!button)return;
+    const item=queryHistory[Number(button.dataset.history)];if(item){editor.value=item.query;tabs[activeTab].value=item.query;updateLines();editor.focus();}
+  });
+  $("#savedSnippets").addEventListener("click",event=>{
+    const load=event.target.closest("[data-snippet]");
+    const remove=event.target.closest("[data-remove-snippet]");
+    if(load){const item=savedSnippets[Number(load.dataset.snippet)];if(item){editor.value=item.query;tabs[activeTab].value=item.query;updateLines();editor.focus();}}
+    if(remove){savedSnippets.splice(Number(remove.dataset.removeSnippet),1);storage.write("querySchoolSavedSnippets",savedSnippets);renderSnippets();}
+  });
+  $("#refreshSchema").addEventListener("click",refreshDatabaseExplorer);
+  $("#databaseTables").addEventListener("click",event=>{
+    const button=event.target.closest("[data-table]");if(!button)return;
+    const safeName=button.dataset.table.replace(/"/g,'""');
+    editor.value='SELECT * FROM "'+safeName+'" LIMIT 100;';tabs[activeTab].value=editor.value;updateLines();editor.focus();
+  });
   challengeSelect.replaceChildren();
   challenges.forEach((item,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=(index+1)+" · "+item.title;challengeSelect.append(option);});
   challengeSelect.addEventListener("change",renderChallenge);
@@ -107,7 +247,7 @@
   editor.addEventListener("input",updateLines);editor.addEventListener("scroll",updateLines);
   editor.addEventListener("keydown",event=>{if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){event.preventDefault();runQuery();}if(event.key==="Tab"){event.preventDefault();editor.setRangeText("  ",editor.selectionStart,editor.selectionEnd,"end");updateLines();}});
   document.querySelectorAll("[data-query]").forEach(button=>button.addEventListener("click",()=>{editor.value=button.dataset.query;updateLines();editor.focus();editor.setSelectionRange(editor.value.length,editor.value.length);}));
-  updateLines();renderChallenge();
+  updateLines();renderChallenge();renderTabs();renderHistory();renderSnippets();
   if(!window.initSqlJs){setStatus("SQL engine could not load · check your internet connection","error");showMessage("Could not load the SQL engine","The SQLite engine is delivered from a public CDN. Check your connection and refresh this page.","lab-error");return;}
-  window.initSqlJs({locateFile:file=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/"+file}).then(engine=>{SQL=engine;makeDatabase();setStatus("SQLite ready · running locally in your browser","success");meta.textContent="8 sample tables ready";runQuery();}).catch(error=>{setStatus("SQL engine failed to start","error");showMessage("Could not start SQLite",error.message||"Refresh the page and try again.","lab-error");});
+  window.initSqlJs({locateFile:file=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/"+file}).then(engine=>{SQL=engine;makeDatabase();setStatus("SQLite ready · running locally in your browser","success");meta.textContent="8 sample tables ready";refreshDatabaseExplorer();runQuery();}).catch(error=>{setStatus("SQL engine failed to start","error");showMessage("Could not start SQLite",error.message||"Refresh the page and try again.","lab-error");});
 })();
