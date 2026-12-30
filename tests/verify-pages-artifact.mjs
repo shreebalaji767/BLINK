@@ -12,24 +12,27 @@ for (const file of required) {
 }
 const html = readFileSync("dist/index.html", "utf8");
 assert.match(html, /href="styles\.css"/);
-assert.match(html, /src="lessons\.js"/);
-assert.match(html, /src="site\.js"/);
 assert.match(html, /href="public\/favicon\.svg"/);
 assert.match(html, /id="home"/);
-assert.match(html, /id="lessons"/);
 assert.match(html, /href="lessons\.html"/);
 for (const page of ["lessons.html", "learning-path.html", "about.html"]) {
   const pageHtml = readFileSync(`dist/${page}`, "utf8");
   assert.match(pageHtml, /href="\.\/"[^>]*aria-label="Query School home"/);
   assert.match(pageHtml, /href="styles\.css"/);
 }
-assert.match(readFileSync("dist/lessons.html", "utf8"), /id="lessonGrid"/);
+const lessonsHtml = readFileSync("dist/lessons.html", "utf8");
+assert.match(lessonsHtml, /id="lessonGrid"/);
+assert.match(lessonsHtml, /src="lessons\.js"/);
+assert.match(lessonsHtml, /src="site\.js"/);
 assert.match(readFileSync("dist/learning-path.html", "utf8"), /path-section/);
 assert.match(readFileSync("dist/about.html", "utf8"), /about-section/);
 const robots = readFileSync("dist/robots.txt", "utf8");
 assert.match(robots, /Allow: \/\n/);
 assert.match(robots, /https:\/\/shreebalaji767\.github\.io\/BLINK\/sitemap\.xml/);
-assert.ok(readFileSync("dist/sitemap.xml", "utf8").includes("https://shreebalaji767.github.io/BLINK/"));
+const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+for (const page of ["", "lessons.html", "learning-path.html", "about.html"]) {
+  assert.ok(sitemap.includes(`https://shreebalaji767.github.io/BLINK/${page}`), `sitemap is missing ${page || "home"}`);
+}
 for (const excluded of ["package.json", ".env.example", "app", "components", "supabase", "computer", "app-social-requests.js", "app.js"]) {
   assert.ok(!existsSync(`dist/${excluded}`), `unrelated or legacy source must not be published: ${excluded}`);
 }
