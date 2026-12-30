@@ -40,7 +40,7 @@ No dependency installation or build step is required for the static site.
 
 ## Publish with GitHub Pages
 
-The workflow at `.github/workflows/pages.yml` publishes the repository root when changes are pushed to `main`.
+The workflow at `.github/workflows/pages.yml` validates the active static app, creates a minimal `dist/` deployment artifact, and publishes that artifact when changes are pushed to `main`. The published artifact contains only the public NPC Social site files; the unused Next.js/Supabase and Python source trees are not copied to the Pages site.
 
 1. Open the repository's **Settings → Pages**.
 2. Under **Build and deployment**, select **GitHub Actions** as the source.
@@ -64,8 +64,10 @@ The repository also includes a CI workflow at `.github/workflows/ci.yml`.
 - `app-social-requests.js` — active browser application: NPC data, persistent feed and news cycles, saved-world watchlist and catch-up simulation, connected conversations, profiles, post and comment generation, and reactions
 - `app.js` — retained earlier/legacy application script; it is not the script loaded by the current `index.html`
 - `public/favicon.svg` — site icon
-- `.github/workflows/pages.yml` — GitHub Pages deployment
-- `.github/workflows/ci.yml` — static-site validation
+- `scripts/prepare-pages.mjs` — builds the curated GitHub Pages artifact
+- `tests/verify-pages-artifact.mjs` — verifies the published files and excludes unrelated source
+- `.github/workflows/pages.yml` — validated GitHub Pages deployment
+- `.github/workflows/ci.yml` — static-site and deployment-artifact validation
 
 ## Scope and limitations
 
