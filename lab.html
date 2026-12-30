@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf9">
+  <meta name="description" content="Practice real SQL in your browser for free. Run SQLite queries, explore sample tables, and learn by experimenting.">
+  <meta name="robots" content="index,follow">
+  <title>SQL Lab — Practice SQL Online for Free | Query School</title>
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Query School home">
+        <img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo">
+        <span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="lessons.html">Lessons</a>
+        <a href="learning-path.html">Learning path</a>
+        <a href="lab.html" aria-current="page">SQL Lab</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="lab.html">Practice SQL <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="lab-page section-wrap">
+    <section class="lab-heading">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> FREE IN-BROWSER SQL PLAYGROUND</div>
+      <h1>Write a query.<br><em>See what happens.</em></h1>
+      <p>Experiment with real SQL in a tiny SQLite database that runs right here in your browser. No account, setup, or payment required.</p>
+      <div class="lab-trust"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Runs in your browser</span></div>
+    </section>
+    <section class="lab-workspace" aria-label="SQL editor and results">
+      <div class="lab-toolbar">
+        <div class="lab-file"><span class="lab-file-dot"></span><span>playground.sql</span><span class="lab-dialect">SQLITE</span></div>
+        <div class="lab-actions"><button class="lab-button lab-reset" id="resetDatabase" type="button">↺ Reset data</button><button class="lab-button lab-run" id="runQuery" type="button" disabled>Run query <kbd>Ctrl ↵</kbd></button></div>
+      </div>
+      <div class="lab-editor-area">
+        <div class="lab-gutter" id="lineNumbers" aria-hidden="true">1<br>2<br>3<br>4<br>5</div>
+        <label class="sr-only" for="sqlEditor">Write your SQL query</label>
+        <textarea id="sqlEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editorHint">SELECT name, city, score
+FROM students
+WHERE score >= 85
+ORDER BY score DESC;</textarea>
+      </div>
+      <div class="lab-editor-footer"><span id="engineStatus" role="status">Loading the SQL engine…</span><span id="editorHint">Tip: Press Ctrl + Enter to run your query.</span></div>
+      <div class="lab-result-head"><div><span class="result-eyebrow">OUTPUT</span><h2>Query results</h2></div><span class="lab-result-meta" id="resultMeta">Waiting for your query</span></div>
+      <div class="lab-results" id="queryResults" aria-live="polite"><div class="lab-placeholder"><span>⌁</span><strong>Your results will appear here</strong><p>Run the example query or write your own SQL above.</p></div></div>
+    </section>
+    <section class="lab-side-grid">
+      <div class="lab-panel">
+        <div class="lab-panel-head"><div><div class="eyebrow">START EXPLORING</div><h2>Try an example</h2></div></div>
+        <div class="example-list">
+          <button type="button" class="example-query" data-query="SELECT * FROM students;"> <span><strong>Show all students</strong><small>SELECT · view every row</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT name, score FROM students WHERE score >= 85 ORDER BY score DESC;"> <span><strong>Filter high scores</strong><small>WHERE · ORDER BY</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT city, COUNT(*) AS student_count FROM students GROUP BY city ORDER BY student_count DESC;"> <span><strong>Count students by city</strong><small>GROUP BY · COUNT</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT students.name, courses.course_name, enrollments.grade FROM enrollments JOIN students ON students.id = enrollments.student_id JOIN courses ON courses.id = enrollments.course_id ORDER BY students.name;"> <span><strong>Join related tables</strong><small>JOIN · combine data</small></span><b>↗</b></button>
+        </div>
+      </div>
+      <div class="lab-panel schema-panel">
+        <div class="lab-panel-head"><div><div class="eyebrow">YOUR SAMPLE DATABASE</div><h2>Tables & columns</h2></div><span class="schema-badge">3 TABLES</span></div>
+        <div class="schema-table"><div><strong>students</strong><small>id · name · city · score</small></div><span>8 rows</span></div>
+        <div class="schema-table"><div><strong>courses</strong><small>id · course_name · instructor</small></div><span>4 rows</span></div>
+        <div class="schema-table"><div><strong>enrollments</strong><small>id · student_id · course_id · grade</small></div><span>12 rows</span></div>
+        <p class="schema-note">The sample database resets when you reload this page. You can also use Reset data at any time.</p>
+      </div>
+    </section>
+    <section class="lab-footnote"><span>GOOD TO KNOW</span><p>This playground uses SQLite syntax. Queries run locally in your browser; there is no database server and your practice data is not uploaded. The sample database resets when you refresh.</p><a href="lessons.html">Need a refresher? Browse the lessons →</a></section>
+  </main>
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A simple place to learn SQL, one query at a time.</p><a href="./" class="back-top">Home ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · SELF-PACED · ALWAYS LEARNING</span></div></footer>
+  <script src="nav.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js" defer></script>
+  <script src="lab.js" defer></script>
+</body>
+</html>
