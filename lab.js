@@ -10,6 +10,7 @@
   let lastOutput = [];
   let queryHistory = [];
   let savedSnippets = [];
+  let solvedChallenges = storage.read("querySchoolSolvedChallenges");
 
   const storage = {
     read(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } },
@@ -229,11 +230,13 @@
     }
     return true;
   }
+  function updateChallengeProgress(){const badge=$("#challengeProgress");if(badge)badge.textContent=solvedChallenges.length+" / "+challenges.length+" SOLVED";}
   function renderChallenge(){
     const item=challenges[Number(challengeSelect.value)||0];
     $("#challengeLevel").textContent=item.level;$("#challengeTitle").textContent=item.title;$("#challengePrompt").textContent=item.prompt;
     $("#challengeHint").hidden=true;$("#challengeHint").textContent="Hint: "+item.hint;
     $("#challengeFeedback").textContent="Write your query in the editor, run it, then check your answer.";
+    updateChallengeProgress();
   }
   $("#addQueryTab").addEventListener("click",()=>{
     tabs[activeTab].value=editor.value;
@@ -285,7 +288,7 @@
   checkButton.addEventListener("click",()=>{
     if(!db)return;
     try{const actual=execute(editor.value);const expected=execute(challenges[Number(challengeSelect.value)].answer);
-      if(sameResult(actual,expected)){$("#challengeFeedback").textContent="✓ Correct! Your query returns the expected columns and values.";$("#challengeFeedback").dataset.state="success";}
+      if(sameResult(actual,expected)){const solved=Number(challengeSelect.value);if(!solvedChallenges.includes(solved)){solvedChallenges.push(solved);storage.write("querySchoolSolvedChallenges",solvedChallenges);}updateChallengeProgress();$("#challengeFeedback").textContent="✓ Correct! Your query returns the expected columns and values.";$("#challengeFeedback").dataset.state="success";}
       else{$("#challengeFeedback").textContent="Not quite yet. Compare your columns, rows, filters, and sort order with the task, then try again." ;$("#challengeFeedback").dataset.state="error";}
     }catch(error){$("#challengeFeedback").textContent="SQL error: "+error.message;$("#challengeFeedback").dataset.state="error";}
   });
