@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf9">
+  <meta name="description" content="Follow a structured learning path from SQL foundations to confident data queries.">
+  <meta name="robots" content="index,follow">
+  <title>SQL Learning Path — Query School</title>
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Query School home">
+        <img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo">
+        <span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="lessons.html">Lessons</a>
+        <a href="learning-path.html">Learning path</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="lessons.html">Start learning <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="path-section" id="learning-path">
+      <div class="section-wrap path-inner">
+        <div class="path-copy"><div class="eyebrow eyebrow-light">A SIMPLE WAY FORWARD</div><h2>One concept.<br><em>Then the next.</em></h2><p>You do not need to learn everything at once. Follow a steady path from your first SELECT statement to confident data queries.</p><a class="button button-light" href="#lessons">Start at lesson one <span aria-hidden="true">→</span></a></div>
+        <div class="path-steps">
+          <div class="path-step"><span class="path-step-number">01</span><div><strong>SQL foundations</strong><p>Databases, tables, SELECT, and WHERE.</p></div><span class="path-step-tag">BEGINNER</span></div>
+          <div class="path-step"><span class="path-step-number">02</span><div><strong>Working with data</strong><p>Sorting, grouping, and aggregate functions.</p></div><span class="path-step-tag">CORE SKILLS</span></div>
+          <div class="path-step"><span class="path-step-number">03</span><div><strong>Connecting tables</strong><p>JOINs, relationships, and subqueries.</p></div><span class="path-step-tag">NEXT LEVEL</span></div>
+          <div class="path-step"><span class="path-step-number">04</span><div><strong>Changing data safely</strong><p>INSERT, UPDATE, DELETE, and transactions.</p></div><span class="path-step-tag">PRACTICE</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section-wrap path-detail">
+      <div class="eyebrow">HOW TO USE THIS PATH</div><h2>Build skills in a steady order.</h2>
+      <p>Start with the foundations, practise each topic, and move forward when the examples make sense. You can revisit any lesson whenever you need a refresher.</p>
+      <a class="button button-primary" href="lessons.html">Open the lesson library <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A simple place to learn SQL, one query at a time.</p><a href="./" class="back-top">Home ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · SELF-PACED · ALWAYS LEARNING</span></div></footer>
+  <script src="nav.js" defer></script></body>
+</html>
