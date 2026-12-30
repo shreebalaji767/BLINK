@@ -6,7 +6,7 @@
   const challengeSelect = $("#challengeSelect"), checkButton = $("#checkAnswer");
   let db = null, SQL = null;
   let activeTab = 0;
-  const tabs = [{ name: "query-1.sql", value: editor.value }];
+  let tabs = [{ name: "query-1.sql", value: editor.value }];
   let lastOutput = [];
   let queryHistory = [];
   let savedSnippets = [];
@@ -15,6 +15,10 @@
     read(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } },
     write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { setStatus("Browser storage is unavailable", "error"); } }
   };
+  const restoredTabs = storage.read("querySchoolEditorTabs");
+  if (Array.isArray(restoredTabs) && restoredTabs.length) tabs = restoredTabs.slice(0, 8);
+  let activeTab = Math.min(Number(storage.read("querySchoolActiveTab")?.[0] || 0), tabs.length - 1);
+  function persistTabs() { storage.write("querySchoolEditorTabs", tabs); storage.write("querySchoolActiveTab", [activeTab]); }
   queryHistory = storage.read("querySchoolQueryHistory").slice(0, 30);
   savedSnippets = storage.read("querySchoolSavedSnippets").slice(0, 50);
 
@@ -34,8 +38,10 @@
   function switchTab(index) {
     if (!tabs[index]) return;
     tabs[activeTab].value = editor.value;
+    persistTabs();
     activeTab = index;
     editor.value = tabs[index].value;
+    persistTabs();
     renderTabs();
     updateLines();
     editor.focus();
@@ -82,7 +88,9 @@
         const row=document.createElement("div");row.className="database-table-row";
         const button=document.createElement("button");button.type="button";button.textContent=name;button.dataset.table=name;
         const info=db.exec("PRAGMA table_info('" + String(name).replace(/'/g,"''") + "')")[0];
-        const small=document.createElement("small");small.textContent=(info?.values.length || 0)+" columns";
+        const small=document.createElement("small");
+        const columns=(info?.values || []).map(col=>col[1]+(col[3]?" NOT NULL":"")+(col[5]?" · PK":""));
+        small.textContent=columns.join(" · ") || "No columns";
         row.append(button,small);host.append(row);
       });
     } catch (error) { host.textContent="Could not read database schema: "+error.message; }
@@ -177,13 +185,17 @@
     lastOutput=[];
     $("#downloadCsv").disabled=true;
     try {
-      const output=execute(editor.value);
+      const selection=editor.value.slice(editor.selectionStart,editor.selectionEnd).trim();
+      const sqlToRun=selection || editor.value;
+      const started=performance.now();
+      const output=execute(sqlToRun);
+      const elapsed=(performance.now()-started).toFixed(1);
       lastOutput=output;
-      rememberQuery(editor.value.trim());
+      rememberQuery(sqlToRun.trim());
       $("#downloadCsv").disabled=!output.length;
       clearResults();
       if(!output.length){const msg=document.createElement("div");msg.className="lab-success";msg.textContent="✓ Query executed successfully. No rows were returned.";results.append(msg);meta.textContent="Statement completed";}
-      else {let count=0;output.forEach(item=>{renderTable(item.columns,item.values);count+=item.values.length;});meta.textContent=count+(count===1?" row returned":" rows returned");}
+      else {let count=0;output.forEach(item=>{renderTable(item.columns,item.values);count+=item.values.length;});meta.textContent=count+(count===1?" row returned":" rows returned")+" · "+elapsed+" ms";}
       setStatus("SQLite ready · query completed","success");
     } catch(error){showMessage("SQL error",error.message||"Check your query and try again.","lab-error");meta.textContent="Query needs attention";setStatus("Query error · edit and try again","error");}
   }
@@ -260,11 +272,16 @@
     }catch(error){$("#challengeFeedback").textContent="SQL error: "+error.message;$("#challengeFeedback").dataset.state="error";}
   });
   runButton.addEventListener("click",runQuery);
+  $("#exportDatabase").addEventListener("click",()=>{if(!db)return;const bytes=db.export();const blob=new Blob([bytes],{type:"application/x-sqlite3"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="query-school-backup.sqlite";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  function parseCsv(text){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){field+='"';i++;}else if(ch==='"')quoted=false;else field+=ch;}else if(ch==='"'&&!field)quoted=true;else if(ch===","){row.push(field);field="";}else if(ch==="\\n"){row.push(field.replace(/\\r$/,""));rows.push(row);row=[];field="";}else field+=ch;}if(quoted)throw Error("CSV has an unclosed quoted field.");if(field||row.length){row.push(field.replace(/\\r$/,""));rows.push(row);}return rows.filter(r=>r.some(v=>v!==""));}
+  $("#importCsvButton").addEventListener("click",()=>$("#importCsvFile").click());
+  $("#importCsvFile").addEventListener("change",async event=>{const file=event.target.files[0];if(!file)return;if(file.size>5*1024*1024){showMessage("CSV too large","Choose a CSV file smaller than 5 MB.","lab-error");return;}try{const rows=parseCsv(await file.text());if(rows.length<2)throw Error("CSV needs a header and at least one data row.");if(rows.length>10001)throw Error("CSV is limited to 10,000 data rows.");let name=(file.name.replace(/\\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9_]+/g,"_").replace(/^\\d/,"t_")||"imported_data");name=window.prompt("Name the new table:",name);if(name===null)return;if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name))throw Error("Use letters, numbers and underscores; the name must not start with a number.");const headers=rows[0].map((h,i)=>{let v=String(h||"column_"+(i+1)).trim().replace(/[^A-Za-z0-9_]/g,"_");if(!/^[A-Za-z_]/.test(v))v="col_"+v;return v||"column_"+(i+1);});if(new Set(headers.map(x=>x.toLowerCase())).size!==headers.length)throw Error("CSV headers must be unique after cleaning.");db.run("CREATE TABLE \""+name+"\" ("+headers.map(h=>"\""+h+"\" TEXT").join(", ")+")");const placeholders=headers.map(()=>"?").join(",");const stmt=db.prepare("INSERT INTO \""+name+"\" VALUES ("+placeholders+")");db.run("BEGIN");try{rows.slice(1).forEach(row=>{stmt.run(headers.map((_,i)=>row[i]??null));});db.run("COMMIT");}catch(err){db.run("ROLLBACK");throw err;}finally{stmt.free();}refreshDatabaseExplorer();showMessage("CSV imported","Created table "+name+" with "+(rows.length-1)+" rows.","lab-success");meta.textContent="Imported "+name;}catch(error){showMessage("CSV import failed",error.message,"lab-error");}finally{event.target.value="";}});
   $("#resetDatabase").addEventListener("click",()=>{if(!SQL)return;lastOutput=[];$("#downloadCsv").disabled=true;makeDatabase();editor.value="SELECT name, city, score\nFROM students\nWHERE score >= 85\nORDER BY score DESC;";updateLines();clearResults();meta.textContent="Sample data restored";showMessage("Database reset","All eight sample tables and their original rows have been restored.","lab-success");setStatus("SQLite ready · sample data restored","success");$("#challengeFeedback").textContent="Database restored. Continue with a challenge.";});
-  editor.addEventListener("input",updateLines);editor.addEventListener("scroll",updateLines);
+  editor.addEventListener("input",()=>{tabs[activeTab].value=editor.value;persistTabs();updateLines();});editor.addEventListener("scroll",updateLines);
   editor.addEventListener("keydown",event=>{if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){event.preventDefault();runQuery();}if(event.key==="Tab"){event.preventDefault();editor.setRangeText("  ",editor.selectionStart,editor.selectionEnd,"end");updateLines();}});
   document.querySelectorAll("[data-query]").forEach(button=>button.addEventListener("click",()=>{editor.value=button.dataset.query;updateLines();editor.focus();editor.setSelectionRange(editor.value.length,editor.value.length);}));
-  updateLines();renderChallenge();renderTabs();renderHistory();renderSnippets();
+  editor.value=tabs[activeTab]?.value || editor.value;
+  updateLines();renderChallenge();renderTabs();renderHistory();renderSnippets();persistTabs();
   if(!window.initSqlJs){setStatus("SQL engine could not load · check your internet connection","error");showMessage("Could not load the SQL engine","The SQLite engine is delivered from a public CDN. Check your connection and refresh this page.","lab-error");return;}
   window.initSqlJs({locateFile:file=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/"+file}).then(engine=>{SQL=engine;makeDatabase();setStatus("SQLite ready · running locally in your browser","success");meta.textContent="8 sample tables ready";refreshDatabaseExplorer();runQuery();}).catch(error=>{setStatus("SQL engine failed to start","error");showMessage("Could not start SQLite",error.message||"Refresh the page and try again.","lab-error");});
 })();
