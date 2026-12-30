@@ -35,3 +35,22 @@
 .lab-gutter{white-space:pre;line-height:1.85}
 @media(max-width:760px){.challenge-layout{grid-template-columns:1fr}.syntax-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.challenge-panel,.syntax-panel,.dialect-panel{padding:16px}}
 @media(max-width:430px){.syntax-grid{grid-template-columns:1fr}.challenge-actions .lab-button{flex:1}}
+
+/* Empty owner-managed content states and working workspace utilities */
+[hidden]{display:none!important}
+.empty-state{max-width:680px;margin:30px auto 0;padding:44px 24px;border:1px dashed #cbd8cd;border-radius:9px;background:#fbfcfa;text-align:center}
+.empty-state>span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#edf4ed;color:#477354;font-size:22px}
+.empty-state h3{margin:14px 0 7px;font-size:20px}
+.empty-state p{max-width:480px;margin:0 auto;color:var(--muted);font-size:12px;line-height:1.8}
+.path-empty{align-self:center}
+.path-empty .path-step{border:1px dashed #ffffff45;border-radius:8px;padding:24px;background:#ffffff0b}
+.path-empty .path-step p{color:#d3dfd5}
+.path-empty .path-step-tag{color:#e2eee4}
+.editor-tab{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saved-query>span{display:flex;gap:5px;flex-shrink:0}
+.saved-query button{padding:4px 6px;border-radius:4px}
+.saved-query button:hover{background:#edf4ed}
+.database-table-row button{padding:2px 0;text-align:left}
+.database-table-row button:hover{text-decoration:underline}
+.lab-editor-tools button:focus-visible,.lab-panel button:focus-visible,.lab-panel select:focus-visible{outline:2px solid #6c9b78;outline-offset:2px}
+@media(max-width:720px){.empty-state{padding:32px 18px}.editor-tab-row{max-width:100%;overflow-x:auto;flex-wrap:nowrap}}
