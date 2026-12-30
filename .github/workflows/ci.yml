@@ -35,4 +35,6 @@ jobs:
           test -s styles.css
           grep -Fq 'app-social-requests.js' index.html
           grep -q 'styles.css' index.html
-          echo "BLINK static-site validation passed."
+          node scripts/prepare-pages.mjs
+          node tests/verify-pages-artifact.mjs
+          echo "BLINK static-site and production artifact validation passed."
