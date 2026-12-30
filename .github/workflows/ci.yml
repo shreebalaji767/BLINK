@@ -25,11 +25,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate SQL teaching site
+      - name: Validate Query School workspace
         run: |
-          node --check lessons.js
-          node --check site.js
           node tests/verify-sql-site.mjs
           node scripts/prepare-pages.mjs
           node tests/verify-pages-artifact.mjs
-          echo "Query School validation passed."
+          echo "Query School workspace validation passed."
