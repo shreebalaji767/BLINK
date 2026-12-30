@@ -89,18 +89,29 @@
   }
   function downloadResultsCsv() {
     if (!lastOutput.length) return;
-    const quote=value=>{const text=value===null?"":String(value);return /[",\\r\\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;};
-    const parts=[];
-    lastOutput.forEach(result=>{parts.push(result.columns.map(quote).join(","));result.values.forEach(row=>parts.push(row.map(quote).join(",")));});
-    const blob=new Blob(["\\uFEFF"+parts.join("\\r\\n")],{type:"text/csv;charset=utf-8"});
-    const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="query-school-results.csv";link.click();URL.revokeObjectURL(url);
+    const quote = value => {
+      const text = value === null ? "" : String(value);
+      return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+    };
+    const parts = [];
+    lastOutput.forEach(result => {
+      parts.push(result.columns.map(quote).join(","));
+      result.values.forEach(row => parts.push(row.map(quote).join(",")));
+    });
+    const blob = new Blob(["\uFEFF" + parts.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "query-school-results.csv";
+    link.click();
+    URL.revokeObjectURL(url);
   }
   function formatSql(value) {
-    const keywords=/\\b(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|FULL JOIN|CROSS JOIN|JOIN|ON|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\\b/gi;
-    let formatted=value.trim().replace(/\\s+/g," ");
-    formatted=formatted.replace(keywords, match => match.toUpperCase());
-    formatted=formatted.replace(/\\s+(FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\\b/gi,"\\n$1");
-    formatted=formatted.replace(/,\\s*/g,",\\n  ").replace(/\\s+ON\\s+/gi,"\\n  ON ");
+    const keywords = /\b(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|FULL JOIN|CROSS JOIN|JOIN|ON|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\b/gi;
+    let formatted = value.trim().replace(/\s+/g, " ");
+    formatted = formatted.replace(keywords, match => match.toUpperCase());
+    formatted = formatted.replace(/\s+(FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\b/gi, "\n$1");
+    formatted = formatted.replace(/,\s*/g, ",\n  ").replace(/\s+ON\s+/gi, "\n  ON ");
     return formatted.replace(/;+$/, "") + ";";
   }
 
