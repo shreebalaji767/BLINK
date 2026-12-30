@@ -90,6 +90,7 @@
     $("#challengeHint").hidden=true;$("#challengeHint").textContent="Hint: "+item.hint;
     $("#challengeFeedback").textContent="Write your query in the editor, run it, then check your answer.";
   }
+  challengeSelect.replaceChildren();
   challenges.forEach((item,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=(index+1)+" · "+item.title;challengeSelect.append(option);});
   challengeSelect.addEventListener("change",renderChallenge);
   $("#showHint").addEventListener("click",()=>{$("#challengeHint").hidden=!$("#challengeHint").hidden;});
