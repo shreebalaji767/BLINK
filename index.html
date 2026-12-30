@@ -1,68 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafbf9">
-  <meta name="description" content="Learn SQL step by step with clear lessons, practical examples, and beginner-friendly explanations.">
-  <meta name="robots" content="index,follow">
-  <title>Query School — Learn SQL, one query at a time</title>
-  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./" aria-label="Query School home">
-        <img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo">
-        <span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
-      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
-        <a href="lessons.html">Lessons</a>
-        <a href="learning-path.html">Learning path</a>
-        <a href="lab.html">SQL Lab</a>
-        <a href="about.html">About</a>
-        <a class="nav-cta" href="lab.html">Practice SQL <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FRIENDLY SQL CLASSROOM</div>
-        <h1>Make data make <em>sense.</em></h1>
-        <p class="hero-lede">Learn SQL from the ground up. Clear explanations, real examples, and small steps that turn questions into queries.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="lessons.html">Explore lessons <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="learning-path.html">See the learning path <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-proof"><span class="proof-check">✓</span> Beginner friendly <span class="proof-separator">·</span> Learn at your pace <span class="proof-separator">·</span> Free to explore</div>
-      </div>
-      <div class="hero-visual" aria-label="Illustration of a SQL query in an editor">
-        <div class="editor-window">
-          <div class="editor-top"><div class="window-dots"><i></i><i></i><i></i></div><span>your-first-query.sql</span><span class="editor-status">● READY</span></div>
-          <div class="editor-body"><div class="line-numbers">01<br>02<br>03<br>04<br>05</div><pre><code><span class="sql-purple">SELECT</span>
-  name,
-  favorite_subject
-<span class="sql-purple">FROM</span> students
-<span class="sql-green">WHERE</span> curiosity = <span class="sql-orange">'high'</span>;</code></pre></div>
-          <div class="editor-result"><span class="result-icon">✓</span><span>Query understood.</span><span class="result-muted">5 lines · infinite possibilities</span></div>
-        </div>
-      </div>
-      <div class="hero-bottom"><span>LESS THEORY. MORE UNDERSTANDING.</span><span>LEARN AT YOUR OWN PACE ↓</span></div>
-    </section>
-    <section class="intro-strip"><div class="section-wrap intro-inner">
-      <div><span class="intro-number">01</span><strong>Start with the basics</strong><p>Understand tables, rows, and columns.</p></div>
-      <div><span class="intro-number">02</span><strong>Build useful queries</strong><p>Filter, sort, group, and combine data.</p></div>
-      <div><span class="intro-number">03</span><strong>Grow your confidence</strong><p>Practice one idea at a time.</p></div>
-    </div></section>
-    <section class="section-wrap home-next">
-      <div><div class="eyebrow">YOUR NEXT STEP</div><h2>Learn SQL, one idea at a time.</h2><p>Browse short lessons, follow a guided learning path, and build confidence with practical examples.</p></div>
-      <a class="button button-primary" href="lessons.html">Browse all lessons <span aria-hidden="true">→</span></a>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A simple place to learn SQL, one query at a time.</p><a href="./" class="back-top">Home ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · SELF-PACED · ALWAYS LEARNING</span></div></footer>
-  <script src="nav.js" defer></script></body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafbf9">
+<meta name="description" content="A free SQL workspace to write, run, explore, and understand SQL queries directly in your browser.">
+<meta name="robots" content="index,follow"><title>Query School — SQL, Made Clear</title>
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="./" aria-label="Query School home"><img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo"><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+<nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="lab.html">SQL Lab</a><a href="about.html">About</a><a class="nav-cta" href="lab.html#workspace">Open workspace <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main">
+<section class="hero section-wrap" id="home"><div class="hero-copy">
+<div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FREE SQL WORKSPACE</div>
+<h1>Make data make <em>sense.</em></h1>
+<p class="hero-lede">A clean, practical space to write SQL, explore sample databases, test ideas, and keep your own reference notes. No account or installation required.</p>
+<div class="hero-actions"><a class="button button-primary" href="lab.html#workspace">Open SQL Lab <span aria-hidden="true">→</span></a><a class="text-link" href="lab.html#reference">Explore SQL reference <span aria-hidden="true">↗</span></a></div>
+<div class="hero-proof"><span class="proof-check">✓</span> Free to use <span class="proof-separator">·</span> Runs in your browser <span class="proof-separator">·</span> No sign-up</div>
+</div><div class="hero-visual" aria-label="SQL editor preview"><div class="editor-window">
+<div class="editor-top"><div class="window-dots"><i></i><i></i><i></i></div><span>query.sql</span><span class="editor-status">● READY</span></div>
+<div class="editor-body"><div class="line-numbers">01<br>02<br>03<br>04</div><pre><code><span class="sql-purple">SELECT</span> name, city
+<span class="sql-purple">FROM</span> customers
+<span class="sql-green">WHERE</span> city = <span class="sql-orange">'Delhi'</span>
+<span class="sql-purple">ORDER BY</span> name;</code></pre></div>
+<div class="editor-result"><span class="result-icon">✓</span><span>Ready to query.</span><span class="result-muted">Your browser · Your workspace</span></div>
+</div></div>
+<div class="hero-bottom"><span>WRITE. RUN. EXPLORE.</span><span>YOUR WORKSPACE, YOUR PACE ↓</span></div></section>
+<section class="intro-strip"><div class="section-wrap intro-inner">
+<div><span class="intro-number">01</span><strong>Write SQL</strong><p>Use a practical in-browser editor.</p></div>
+<div><span class="intro-number">02</span><strong>Explore data</strong><p>Inspect tables and relationships.</p></div>
+<div><span class="intro-number">03</span><strong>Keep control</strong><p>Save queries locally and export results.</p></div>
+</div></section>
+<section class="section-wrap home-next"><div><div class="eyebrow">THE WORKSPACE</div><h2>Everything starts with a query.</h2><p>Experiment with sample datasets, inspect table structures, compare SQL dialects, and build your own workflow. Your lessons and learning material can be added by you whenever you are ready.</p></div><a class="button button-primary" href="lab.html#workspace">Launch SQL Lab <span aria-hidden="true">→</span></a></section>
+<section class="section-wrap platform-features"><div class="eyebrow">BUILT FOR PRACTICE</div><h2>A useful toolkit, without the clutter.</h2><div class="about-principles">
+<article><span>01</span><h3>Browser SQL engine</h3><p>Run SQLite queries locally in your browser without creating an account.</p></article>
+<article><span>02</span><h3>Database explorer</h3><p>Browse sample tables, inspect columns, and load starter queries.</p></article>
+<article><span>03</span><h3>Personal workspace</h3><p>Keep query history and saved snippets on your own device.</p></article>
+</div></section>
+</main>
+<footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A free workspace for learning and practising SQL.</p><a href="./" class="back-top">Home ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · PRIVATE · SELF-PACED</span></div></footer>
+<script src="nav.js" defer></script></body></html>
