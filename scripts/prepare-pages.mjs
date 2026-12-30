@@ -7,6 +7,10 @@ mkdirSync("dist/public", { recursive: true });
 
 for (const file of [
   "index.html",
+  "lessons.html",
+  "learning-path.html",
+  "about.html",
+  "nav.js",
   "styles.css",
   "lessons.js",
   "site.js",
