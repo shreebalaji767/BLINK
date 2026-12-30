@@ -27,6 +27,9 @@ jobs:
           node-version: 22
       - name: Validate Query School workspace
         run: |
+          node --check lab.js
+          node --check tools.js
+          node --check nav.js
           node tests/verify-sql-site.mjs
           node scripts/prepare-pages.mjs
           node tests/verify-pages-artifact.mjs
