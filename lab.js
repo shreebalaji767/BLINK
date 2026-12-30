@@ -101,7 +101,7 @@
     formatted=formatted.replace(keywords, match => match.toUpperCase());
     formatted=formatted.replace(/\\s+(FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\\b/gi,"\\n$1");
     formatted=formatted.replace(/,\\s*/g,",\\n  ").replace(/\\s+ON\\s+/gi,"\\n  ON ");
-    return formatted.replace(/;+$/" ,"")+";";
+    return formatted.replace(/;+$/, "") + ";";
   }
 
   const setup = [
@@ -163,8 +163,14 @@
   }
   function runQuery() {
     if(!db)return;
+    lastOutput=[];
+    $("#downloadCsv").disabled=true;
     try {
-      const output=execute(editor.value);clearResults();
+      const output=execute(editor.value);
+      lastOutput=output;
+      rememberQuery(editor.value.trim());
+      $("#downloadCsv").disabled=!output.length;
+      clearResults();
       if(!output.length){const msg=document.createElement("div");msg.className="lab-success";msg.textContent="✓ Query executed successfully. No rows were returned.";results.append(msg);meta.textContent="Statement completed";}
       else {let count=0;output.forEach(item=>{renderTable(item.columns,item.values);count+=item.values.length;});meta.textContent=count+(count===1?" row returned":" rows returned");}
       setStatus("SQLite ready · query completed","success");
