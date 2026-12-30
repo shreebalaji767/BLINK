@@ -23,7 +23,7 @@
       <div class="eyebrow"><span class="eyebrow-dot"></span> FREE IN-BROWSER SQL PLAYGROUND</div>
       <h1>Learn SQL by<br><em>doing the work.</em></h1>
       <p>Write real queries, explore sample databases, inspect tables, and look up SQL syntax. No account, setup, or payment required.</p>
-      <div class="lab-trust"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Runs in your browser</span><span>✓ 8 sample tables</span></div>
+      <div class="lab-trust"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Runs in your browser</span><span>✓ 17 sample tables</span></div>
     </section>
 
     <section class="lab-workspace" id="workspace" aria-label="SQL editor and results">
@@ -49,9 +49,12 @@ ORDER BY score DESC;</textarea></div>
           <button type="button" class="example-query" data-query="WITH city_scores AS (SELECT city, AVG(score) AS average_score FROM students GROUP BY city) SELECT city, ROUND(average_score, 1) AS average_score FROM city_scores ORDER BY average_score DESC;"><span><strong>Use a CTE</strong><small>WITH · common table expression</small></span><b>↗</b></button>
           <button type="button" class="example-query" data-query="SELECT name, score, RANK() OVER (ORDER BY score DESC) AS score_rank FROM students ORDER BY score_rank;"><span><strong>Rank student scores</strong><small>RANK · window function</small></span><b>↗</b></button>
           <button type="button" class="example-query" data-query="SELECT p.product_name, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN products p ON p.id = oi.product_id GROUP BY p.id, p.product_name ORDER BY units_sold DESC;"><span><strong>Analyse product sales</strong><small>JOIN · SUM · GROUP BY</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT d.doctor_name, COUNT(a.id) AS appointments FROM doctors d LEFT JOIN appointments a ON a.doctor_id = d.id GROUP BY d.id, d.doctor_name ORDER BY appointments DESC;"><span><strong>Healthcare appointments</strong><small>LEFT JOIN · COUNT</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT b.title, m.member_name, br.borrowed_on FROM borrowings br JOIN library_books b ON b.id = br.book_id JOIN library_members m ON m.id = br.member_id WHERE br.returned_on IS NULL;"><span><strong>Books not yet returned</strong><small>JOIN · IS NULL</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT m.category, SUM(o.quantity * m.price) AS revenue FROM restaurant_orders o JOIN restaurant_menu m ON m.id = o.item_id GROUP BY m.category ORDER BY revenue DESC;"><span><strong>Restaurant revenue</strong><small>JOIN · SUM · GROUP BY</small></span><b>↗</b></button>
         </div>
       </div>
-      <div class="lab-panel schema-panel"><div class="database-browser" id="databaseBrowser"><div class="lab-panel-head"><div><div class="eyebrow">LIVE DATABASE</div><h2>Database explorer</h2></div><button class="lab-button" id="refreshSchema" type="button">Refresh</button></div><div id="databaseTables" class="database-tables" aria-live="polite"><p class="schema-note">Loading tables…</p></div></div><div class="schema-static"><div class="lab-panel-head"><div class="lab-panel-head"><div><div class="eyebrow">REFERENCE SCHEMA</div><h2>Sample tables</h2></div><span class="schema-badge">8 TABLES</span></div>
+      <div class="lab-panel schema-panel"><div class="database-browser" id="databaseBrowser"><div class="lab-panel-head"><div><div class="eyebrow">LIVE DATABASE</div><h2>Database explorer</h2></div><button class="lab-button" id="refreshSchema" type="button">Refresh</button></div><div id="databaseTables" class="database-tables" aria-live="polite"><p class="schema-note">Loading tables…</p></div></div><div class="schema-static"><div class="lab-panel-head"><div class="lab-panel-head"><div><div class="eyebrow">REFERENCE SCHEMA</div><h2>Sample tables</h2></div><span class="schema-badge">17 TABLES</span></div>
         <div class="schema-table"><div><strong>students</strong><small>id · name · city · score</small></div><span>8 rows</span></div>
         <div class="schema-table"><div><strong>courses</strong><small>id · course_name · instructor</small></div><span>4 rows</span></div>
         <div class="schema-table"><div><strong>enrollments</strong><small>id · student_id · course_id · grade</small></div><span>12 rows</span></div>
@@ -60,12 +63,15 @@ ORDER BY score DESC;</textarea></div>
         <div class="schema-table"><div><strong>customers</strong><small>id · name · city · email</small></div><span>5 rows</span></div>
         <div class="schema-table"><div><strong>products</strong><small>id · product_name · category · price · stock</small></div><span>6 rows</span></div>
         <div class="schema-table"><div><strong>orders / order_items</strong><small>orders: id · customer_id · order_date · status<br>order_items: id · order_id · product_id · quantity</small></div><span>5 / 8 rows</span></div>
-        <p class="schema-note">Use the tables together to practise joins, subqueries, grouping, CTEs, and window functions. Reset data restores the original sample database.</p>
+        <div class="schema-table"><div><strong>patients / doctors / appointments</strong><small>Healthcare: patients, clinical teams, appointments</small></div><span>5 / 3 / 5 rows</span></div>
+        <div class="schema-table"><div><strong>library_books / library_members / borrowings</strong><small>Library: catalogue, members, borrowing history</small></div><span>5 / 4 / 4 rows</span></div>
+        <div class="schema-table"><div><strong>restaurant_menu / restaurant_orders</strong><small>Restaurant: menu items, table orders and status</small></div><span>5 / 5 rows</span></div>
+        <p class="schema-note">Education, HR, e-commerce, healthcare, library and restaurant datasets share one integrated SQLite practice database. Import your own CSV tables or export a complete SQLite backup.</p>
       </div></div>
     </section>
 
     <section class="lab-panel challenge-panel" id="challenges">
-      <div class="lab-panel-head"><div><div class="eyebrow">LEARN BY SOLVING</div><h2>Guided SQL challenges</h2><p class="lab-section-copy">Choose a task, write your own query in the editor, then check whether its result matches the expected answer.</p></div><span class="schema-badge">12 EXERCISES</span></div>
+      <div class="lab-panel-head"><div><div class="eyebrow">LEARN BY SOLVING</div><h2>Guided SQL challenges</h2><p class="lab-section-copy">Choose a task, write your own query in the editor, then check whether its result matches the expected answer.</p></div><span class="schema-badge" id="challengeProgress">0 / 12 SOLVED</span></div>
       <div class="challenge-layout">
         <div class="challenge-picker"><label for="challengeSelect">Choose a challenge</label><select id="challengeSelect"><option value="0">1 · Find students in Delhi</option></select><div class="challenge-level" id="challengeLevel">BEGINNER · SELECT & WHERE</div><h3 id="challengeTitle">Find students in Delhi</h3><p id="challengePrompt">Return the names and scores of students who live in Delhi. Sort by score from highest to lowest.</p><div class="challenge-actions"><button class="lab-button" id="showHint" type="button">Show hint</button><button class="lab-button lab-run" id="loadChallenge" type="button">Load starter query</button></div><p class="challenge-hint" id="challengeHint" hidden></p><button class="check-answer" id="checkAnswer" type="button" disabled>Check my answer</button><p class="challenge-feedback" id="challengeFeedback" role="status">Run the SQL engine first, then try a challenge.</p></div>
         <div class="challenge-guide"><span class="result-eyebrow">HOW IT WORKS</span><ol><li>Pick a challenge and read the task.</li><li>Write a query in the editor above.</li><li>Run it to inspect your results.</li><li>Choose “Check my answer” to compare your result with the expected output.</li></ol><p>There can be more than one valid SQL query for a task. The checker compares the returned columns and values, not the exact text of your SQL.</p></div>
