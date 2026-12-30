@@ -16,7 +16,6 @@ const lessons = context.window.SQL_LESSONS;
 
 assert.match(html, /<title>Query School/);
 assert.match(html, /id="home"/);
-assert.match(html, /id="lessons"/);
 assert.match(html, /href="learning-path\.html"/);
 assert.match(html, /href="lessons\.html"/);
 assert.match(lessonsPage, /id="lessonGrid"/);
@@ -31,8 +30,8 @@ for (const page of [html, lessonsPage, pathPage, aboutPage]) {
 }
 assert.ok(nav.includes("menuToggle") && nav.includes("primaryNav"), "shared page navigation must work");
 assert.match(html, /public\/favicon\.svg/);
-assert.match(html, /src="lessons\.js"/);
-assert.match(html, /src="site\.js"/);
+assert.match(lessonsPage, /src="lessons\.js"/);
+assert.match(lessonsPage, /src="site\.js"/);
 assert.ok(!html.includes("app-social-requests.js"), "old NPC social app must not load");
 assert.ok(Array.isArray(lessons) && lessons.length >= 6, "starter SQL lesson library must exist");
 assert.equal(new Set(lessons.map((lesson) => lesson.id)).size, lessons.length, "lesson IDs must be unique");
