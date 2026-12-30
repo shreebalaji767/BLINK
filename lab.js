@@ -141,7 +141,23 @@
     "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, order_date TEXT NOT NULL, status TEXT NOT NULL, FOREIGN KEY(customer_id) REFERENCES customers(id));",
     "INSERT INTO orders VALUES (1,1,'2026-01-04','shipped'),(2,2,'2026-01-08','delivered'),(3,1,'2026-02-12','delivered'),(4,3,'2026-02-20','processing'),(5,5,'2026-03-03','shipped');",
     "CREATE TABLE order_items (id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL, product_id INTEGER NOT NULL, quantity INTEGER NOT NULL, FOREIGN KEY(order_id) REFERENCES orders(id), FOREIGN KEY(product_id) REFERENCES products(id));",
-    "INSERT INTO order_items VALUES (1,1,1,2),(2,1,2,1),(3,2,3,1),(4,2,6,2),(5,3,4,1),(6,3,5,1),(7,4,2,3),(8,5,1,1);"
+    "INSERT INTO order_items VALUES (1,1,1,2),(2,1,2,1),(3,2,3,1),(4,2,6,2),(5,3,4,1),(6,3,5,1),(7,4,2,3),(8,5,1,1);",
+    "CREATE TABLE patients (id INTEGER PRIMARY KEY, patient_name TEXT NOT NULL, age INTEGER, city TEXT, blood_group TEXT);",
+    "INSERT INTO patients VALUES (1,'Aarav Mehta',34,'Delhi','B+'),(2,'Sana Khan',28,'Mumbai','O+'),(3,'Rohan Das',51,'Pune','A+'),(4,'Mira Nair',42,'Delhi','AB+'),(5,'Kabir Rao',19,'Chennai','O-');",
+    "CREATE TABLE doctors (id INTEGER PRIMARY KEY, doctor_name TEXT NOT NULL, specialty TEXT NOT NULL, department TEXT);",
+    "INSERT INTO doctors VALUES (1,'Dr. Isha Verma','Cardiology','Heart'),(2,'Dr. Arjun Sen','Pediatrics','Children'),(3,'Dr. Leena Roy','Orthopedics','Bone and Joint');",
+    "CREATE TABLE appointments (id INTEGER PRIMARY KEY, patient_id INTEGER, doctor_id INTEGER, appointment_date TEXT, status TEXT, FOREIGN KEY(patient_id) REFERENCES patients(id), FOREIGN KEY(doctor_id) REFERENCES doctors(id));",
+    "INSERT INTO appointments VALUES (1,1,1,'2026-06-02','completed'),(2,2,2,'2026-06-03','scheduled'),(3,3,3,'2026-06-04','completed'),(4,4,1,'2026-06-05','cancelled'),(5,5,2,'2026-06-06','scheduled');",
+    "CREATE TABLE library_books (id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT, category TEXT, published_year INTEGER);",
+    "INSERT INTO library_books VALUES (1,'The Silent River','A. Sen','Fiction',2018),(2,'Data Thinking','M. Rao','Technology',2022),(3,'Blue Monsoon','K. Das','Fiction',2020),(4,'SQL Field Guide','R. Mehta','Technology',2024),(5,'Small Histories','P. Nair','History',2015);",
+    "CREATE TABLE library_members (id INTEGER PRIMARY KEY, member_name TEXT NOT NULL, joined_on TEXT, city TEXT);",
+    "INSERT INTO library_members VALUES (1,'Nisha','2025-01-10','Delhi'),(2,'Dev','2025-03-12','Pune'),(3,'Amina','2025-04-22','Mumbai'),(4,'Ravi','2026-01-08','Delhi');",
+    "CREATE TABLE borrowings (id INTEGER PRIMARY KEY, book_id INTEGER, member_id INTEGER, borrowed_on TEXT, returned_on TEXT, FOREIGN KEY(book_id) REFERENCES library_books(id), FOREIGN KEY(member_id) REFERENCES library_members(id));",
+    "INSERT INTO borrowings VALUES (1,1,1,'2026-01-02','2026-01-15'),(2,2,2,'2026-02-10',NULL),(3,3,3,'2026-02-18','2026-03-01'),(4,4,1,'2026-03-04',NULL);",
+    "CREATE TABLE restaurant_menu (id INTEGER PRIMARY KEY, item_name TEXT NOT NULL, category TEXT, price REAL);",
+    "INSERT INTO restaurant_menu VALUES (1,'Masala Dosa','Breakfast',95),(2,'Paneer Rice Bowl','Lunch',180),(3,'Lemon Soda','Drinks',55),(4,'Veg Thali','Lunch',220),(5,'Filter Coffee','Drinks',45);",
+    "CREATE TABLE restaurant_orders (id INTEGER PRIMARY KEY, table_number INTEGER, item_id INTEGER, quantity INTEGER, ordered_at TEXT, status TEXT, FOREIGN KEY(item_id) REFERENCES restaurant_menu(id));",
+    "INSERT INTO restaurant_orders VALUES (1,3,1,2,'2026-03-01 09:10','served'),(2,5,2,1,'2026-03-01 13:15','served'),(3,2,4,2,'2026-03-01 13:25','preparing'),(4,1,3,3,'2026-03-01 14:05','served'),(5,4,5,2,'2026-03-01 16:30','served');"
   ];
 
   const challenges = [
