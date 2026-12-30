@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 
 const required = [
-  "dist/index.html", "dist/styles.css", "dist/lessons.js", "dist/site.js",
+  "dist/index.html", "dist/lessons.html", "dist/learning-path.html", "dist/about.html", "dist/nav.js", "dist/styles.css", "dist/lessons.js", "dist/site.js",
   "dist/public/favicon.svg", "dist/robots.txt", "dist/sitemap.xml",
   "dist/.nojekyll", "dist/googlec50a5bcbd00591da.html",
 ];
@@ -17,7 +17,15 @@ assert.match(html, /src="site\.js"/);
 assert.match(html, /href="public\/favicon\.svg"/);
 assert.match(html, /id="home"/);
 assert.match(html, /id="lessons"/);
-assert.match(html, /id="learning-path"/);
+assert.match(html, /href="lessons\.html"/);
+for (const page of ["lessons.html", "learning-path.html", "about.html"]) {
+  const pageHtml = readFileSync(`dist/${page}`, "utf8");
+  assert.match(pageHtml, /href="\.\/"[^>]*aria-label="Query School home"/);
+  assert.match(pageHtml, /href="styles\.css"/);
+}
+assert.match(readFileSync("dist/lessons.html", "utf8"), /id="lessonGrid"/);
+assert.match(readFileSync("dist/learning-path.html", "utf8"), /path-section/);
+assert.match(readFileSync("dist/about.html", "utf8"), /about-section/);
 const robots = readFileSync("dist/robots.txt", "utf8");
 assert.match(robots, /Allow: \/\n/);
 assert.match(robots, /https:\/\/shreebalaji767\.github\.io\/BLINK\/sitemap\.xml/);
