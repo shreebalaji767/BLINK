@@ -2,14 +2,14 @@
 .lab-section-copy{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.7;max-width:680px}
 .challenge-panel,.syntax-panel,.dialect-panel{margin-top:18px}
 .challenge-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
-.challenge-picker{padding:18px;border:1px solid var(--line);border-radius:7px;background:#fbfcfa}
+.challenge-picker{padding:18px;border:1px solid var(--line);border-radius:7px;background:#F7FAFC}
 .challenge-picker>label{display:block;font-size:10px;font-weight:700;color:#65736a;margin-bottom:7px}
 .challenge-picker select{width:100%;height:40px;border:1px solid #dbe4dc;border-radius:5px;background:#fff;padding:0 10px;color:var(--ink);font:11px var(--sans)}
 .challenge-level{margin-top:18px;font:9px var(--mono);letter-spacing:.8px;color:var(--green)}
 .challenge-picker h3{font-size:18px;margin:7px 0}
 .challenge-picker>p:not(.challenge-hint):not(.challenge-feedback){font-size:12px;line-height:1.8;color:var(--muted);margin:0}
 .challenge-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.challenge-hint{margin:12px 0 0;padding:10px;border-radius:5px;background:#f2f6ee;color:#536c42;font-size:11px;line-height:1.7}
+.challenge-hint{margin:12px 0 0;padding:10px;border-radius:5px;background:#EAF2F8;color:#426987;font-size:11px;line-height:1.7}
 .check-answer{width:100%;margin-top:14px;border:0;border-radius:5px;background:var(--green);color:#fff;padding:12px;font-size:11px;font-weight:750}
 .check-answer:disabled{opacity:.55;cursor:not-allowed}
 .challenge-feedback{font-size:11px;line-height:1.7;color:#6f7e73;margin:10px 0 0}
@@ -18,14 +18,14 @@
 .challenge-guide ol{padding-left:20px;margin:12px 0;color:#53635a;font-size:11px;line-height:2}
 .challenge-guide p{font-size:10px;line-height:1.8;color:#7b8780;margin:14px 0 0}
 .syntax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.syntax-grid article{padding:15px;border:1px solid var(--line);border-radius:6px;background:#fbfcfa;display:flex;flex-direction:column;gap:7px}
+.syntax-grid article{padding:15px;border:1px solid var(--line);border-radius:6px;background:#F7FAFC;display:flex;flex-direction:column;gap:7px}
 .syntax-grid h3{font-size:12px;margin:0 0 3px}
-.syntax-grid code,.dialect-table code{font:9px/1.6 var(--mono);color:#38654b;white-space:normal}
-.dialect-notice{padding:12px 14px;border-radius:5px;background:#f1f6ef;color:#5c6c5f;font-size:10px;line-height:1.8;margin-bottom:14px}
-.dialect-notice strong{color:#315b40}
+.syntax-grid code,.dialect-table code{font:9px/1.6 var(--mono);color:#4479A1;white-space:normal}
+.dialect-notice{padding:12px 14px;border-radius:5px;background:#EAF2F8;color:#5c6c5f;font-size:10px;line-height:1.8;margin-bottom:14px}
+.dialect-notice strong{color:#315D7D}
 .dialect-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px}
 .dialect-table{width:100%;border-collapse:collapse;min-width:760px;text-align:left}
-.dialect-table th,.dialect-table td{padding:11px 12px;border-bottom:1px solid #edf0ed;font-size:10px;vertical-align:top}
+.dialect-table th,.dialect-table td{padding:11px 12px;border-bottom:1px solid #E6EDF4;font-size:10px;vertical-align:top}
 .dialect-table thead th{background:#f2f6f2;color:#52665a;font:9px var(--mono)}
 .dialect-table tbody th{font-size:10px;color:#435349}
 .dialect-table td{color:#68766d}
@@ -38,8 +38,8 @@
 
 /* Empty owner-managed content states and working workspace utilities */
 [hidden]{display:none!important}
-.empty-state{max-width:680px;margin:30px auto 0;padding:44px 24px;border:1px dashed #cbd8cd;border-radius:9px;background:#fbfcfa;text-align:center}
-.empty-state>span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#edf4ed;color:#477354;font-size:22px}
+.empty-state{max-width:680px;margin:30px auto 0;padding:44px 24px;border:1px dashed #cbd8cd;border-radius:9px;background:#F7FAFC;text-align:center}
+.empty-state>span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#EAF2F8;color:#4479A1;font-size:22px}
 .empty-state h3{margin:14px 0 7px;font-size:20px}
 .empty-state p{max-width:480px;margin:0 auto;color:var(--muted);font-size:12px;line-height:1.8}
 .path-empty{align-self:center}
@@ -49,8 +49,8 @@
 .editor-tab{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .saved-query>span{display:flex;gap:5px;flex-shrink:0}
 .saved-query button{padding:4px 6px;border-radius:4px}
-.saved-query button:hover{background:#edf4ed}
+.saved-query button:hover{background:#EAF2F8}
 .database-table-row button{padding:2px 0;text-align:left}
 .database-table-row button:hover{text-decoration:underline}
-.lab-editor-tools button:focus-visible,.lab-panel button:focus-visible,.lab-panel select:focus-visible{outline:2px solid #6c9b78;outline-offset:2px}
+.lab-editor-tools button:focus-visible,.lab-panel button:focus-visible,.lab-panel select:focus-visible{outline:2px solid #6C9FC4;outline-offset:2px}
 @media(max-width:720px){.empty-state{padding:32px 18px}.editor-tab-row{max-width:100%;overflow-x:auto;flex-wrap:nowrap}}
