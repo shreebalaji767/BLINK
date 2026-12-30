@@ -244,3 +244,25 @@ body{background:var(--soft);color:var(--ink);font-size:15px}
  .lab-footnote a{grid-column:1}
 }
 @media(prefers-reduced-motion:reduce){#sqlEditor{scroll-behavior:auto}}
+
+/* Workspace platform refinements */
+.platform-features{padding:20px 0 82px}.platform-features h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-1.6px;margin:12px 0}
+.lab-editor-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);background:#fbfcfa}
+.editor-tab-row,.editor-tool-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.editor-tab,.editor-tab-add{border:1px solid transparent;background:transparent;border-radius:5px;padding:8px 10px;color:#69766e;font:10px var(--mono);cursor:pointer}
+.editor-tab.active{background:#fff;border-color:#dfe6df;color:var(--green)}
+.editor-tab-add{font-size:16px}.editor-tool-actions .lab-button{padding:7px 9px;font-size:10px}
+.database-browser{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.database-tables{display:grid;gap:7px}
+.database-table-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:5px;background:#fbfcfa}
+.database-table-row button{border:0;background:transparent;color:var(--green);font:11px var(--mono);font-weight:700;cursor:pointer}
+.database-table-row small{color:var(--muted);font-size:9px}
+.schema-static .lab-panel-head{margin-bottom:5px}
+.workspace-lists{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.workspace-lists h3{font-size:12px;margin:0 0 9px}
+.saved-list{display:grid;gap:6px}
+.saved-query{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:#fbfcfa}
+.saved-query button{border:0;background:transparent;color:var(--green);font-size:10px;cursor:pointer}
+.saved-query code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px var(--mono);color:#5d6d62}
+.lab-button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:720px){.lab-editor-tools{align-items:flex-start;flex-direction:column}.editor-tool-actions{width:100%}.editor-tool-actions .lab-button{flex:1}.workspace-lists{grid-template-columns:1fr}}
