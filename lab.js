@@ -101,7 +101,7 @@
     formatted=formatted.replace(keywords, match => match.toUpperCase());
     formatted=formatted.replace(/\\s+(FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|UNION ALL|UNION|EXCEPT|INTERSECT|VALUES|SET|RETURNING)\\b/gi,"\\n$1");
     formatted=formatted.replace(/,\\s*/g,",\\n  ").replace(/\\s+ON\\s+/gi,"\\n  ON ");
-    return formatted+";";
+    return formatted.replace(/;+$/" ,"")+";";
   }
 
   const setup = [
@@ -243,7 +243,7 @@
     }catch(error){$("#challengeFeedback").textContent="SQL error: "+error.message;$("#challengeFeedback").dataset.state="error";}
   });
   runButton.addEventListener("click",runQuery);
-  $("#resetDatabase").addEventListener("click",()=>{if(!SQL)return;makeDatabase();editor.value="SELECT name, city, score\nFROM students\nWHERE score >= 85\nORDER BY score DESC;";updateLines();clearResults();meta.textContent="Sample data restored";showMessage("Database reset","All eight sample tables and their original rows have been restored.","lab-success");setStatus("SQLite ready · sample data restored","success");$("#challengeFeedback").textContent="Database restored. Continue with a challenge.";});
+  $("#resetDatabase").addEventListener("click",()=>{if(!SQL)return;lastOutput=[];$("#downloadCsv").disabled=true;makeDatabase();editor.value="SELECT name, city, score\nFROM students\nWHERE score >= 85\nORDER BY score DESC;";updateLines();clearResults();meta.textContent="Sample data restored";showMessage("Database reset","All eight sample tables and their original rows have been restored.","lab-success");setStatus("SQLite ready · sample data restored","success");$("#challengeFeedback").textContent="Database restored. Continue with a challenge.";});
   editor.addEventListener("input",updateLines);editor.addEventListener("scroll",updateLines);
   editor.addEventListener("keydown",event=>{if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){event.preventDefault();runQuery();}if(event.key==="Tab"){event.preventDefault();editor.setRangeText("  ",editor.selectionStart,editor.selectionEnd,"end");updateLines();}});
   document.querySelectorAll("[data-query]").forEach(button=>button.addEventListener("click",()=>{editor.value=button.dataset.query;updateLines();editor.focus();editor.setSelectionRange(editor.value.length,editor.value.length);}));
