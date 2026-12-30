@@ -10,12 +10,13 @@
   let lastOutput = [];
   let queryHistory = [];
   let savedSnippets = [];
-  let solvedChallenges = storage.read("querySchoolSolvedChallenges");
+  let solvedChallenges = [];
 
   const storage = {
     read(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } },
     write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { setStatus("Browser storage is unavailable", "error"); } }
   };
+  solvedChallenges = storage.read("querySchoolSolvedChallenges");
   const restoredTabs = storage.read("querySchoolEditorTabs");
   if (Array.isArray(restoredTabs) && restoredTabs.length) tabs = restoredTabs.slice(0, 8);
   activeTab = Math.min(Number(storage.read("querySchoolActiveTab")?.[0] || 0), tabs.length - 1);
