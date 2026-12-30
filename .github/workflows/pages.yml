@@ -27,10 +27,8 @@ jobs:
           node-version: 22
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Validate SQL teaching site
+      - name: Validate Query School workspace
         run: |
-          node --check lessons.js
-          node --check site.js
           node tests/verify-sql-site.mjs
       - name: Prepare and verify public artifact
         run: |
