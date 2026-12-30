@@ -10,6 +10,8 @@ for (const file of [
   "lessons.html",
   "learning-path.html",
   "about.html",
+  "lab.html",
+  "lab.js",
   "nav.js",
   "styles.css",
   "lessons.js",
@@ -28,7 +30,7 @@ writeFileSync(
 );
 writeFileSync(
   "dist/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "lessons.html", "learning-path.html", "about.html"].map((page) => `<url><loc>${siteUrl}${page}</loc></url>`).join("")}</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "lessons.html", "learning-path.html", "lab.html", "about.html"].map((page) => `<url><loc>${siteUrl}${page}</loc></url>`).join("")}</urlset>\n`,
 );
 
 console.log("Prepared the Query School static teaching site in dist/.");
