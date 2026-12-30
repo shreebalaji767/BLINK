@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const lessons = Array.isArray(window.SQL_LESSONS) ? window.SQL_LESSONS : [];
+  const ownerManagedEmptyLibrary = lessons.length === 0;
   const $ = (selector) => document.querySelector(selector);
   const grid = $("#lessonGrid");
   const filters = $("#categoryFilters");
@@ -55,6 +56,18 @@
     $("#progressSubtext").textContent = count === total && total ? "Fantastic work — you have completed every lesson in this library." : "Your progress is saved on this device.";
   }
   function renderLessons() {
+    if (ownerManagedEmptyLibrary) {
+      const tools = document.querySelector(".lesson-tools");
+      const progress = $("#progressStrip");
+      if (tools) tools.hidden = true;
+      if (progress) progress.hidden = true;
+      $("#lessonCount").textContent = "0";
+      $("#emptyState h3").textContent = "No lessons published yet";
+      $("#emptyState p").textContent = "This library is intentionally empty. Lessons will appear only when the site owner adds them manually.";
+      $("#emptyState").hidden = false;
+      grid.hidden = true;
+      return;
+    }
     const query = search.value.trim().toLowerCase();
     const completed = getCompleted();
     const visible = lessons.filter((lesson) => {
