@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync("index.html", "utf8");
+const lessonsPage = readFileSync("lessons.html", "utf8");
+const pathPage = readFileSync("learning-path.html", "utf8");
+const aboutPage = readFileSync("about.html", "utf8");
+const nav = readFileSync("nav.js", "utf8");
 const app = readFileSync("site.js", "utf8");
 const css = readFileSync("styles.css", "utf8");
 const librarySource = readFileSync("lessons.js", "utf8");
@@ -13,7 +17,19 @@ const lessons = context.window.SQL_LESSONS;
 assert.match(html, /<title>Query School/);
 assert.match(html, /id="home"/);
 assert.match(html, /id="lessons"/);
-assert.match(html, /id="learning-path"/);
+assert.match(html, /href="learning-path\.html"/);
+assert.match(html, /href="lessons\.html"/);
+assert.match(lessonsPage, /id="lessonGrid"/);
+assert.match(pathPage, /path-section/);
+assert.match(aboutPage, /about-section/);
+for (const page of [html, lessonsPage, pathPage, aboutPage]) {
+  assert.match(page, /href="\.\/"[^>]*aria-label="Query School home"/);
+  assert.match(page, /href="lessons\.html"/);
+  assert.match(page, /href="learning-path\.html"/);
+  assert.match(page, /href="about\.html"/);
+  assert.match(page, /nav\.js/);
+}
+assert.ok(nav.includes("menuToggle") && nav.includes("primaryNav"), "shared page navigation must work");
 assert.match(html, /public\/favicon\.svg/);
 assert.match(html, /src="lessons\.js"/);
 assert.match(html, /src="site\.js"/);
