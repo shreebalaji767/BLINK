@@ -162,21 +162,6 @@
     }
   });
 
-  const menuToggle = $("#menuToggle");
-  menuToggle.addEventListener("click", () => {
-    const open = menuToggle.getAttribute("aria-expanded") !== "true";
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    $("#primaryNav").classList.toggle("open", open);
-  });
-  $("#primaryNav").addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      $("#primaryNav").classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-    }
-  });
-  $("#year").textContent = String(new Date().getFullYear());
   renderFilters();
   renderLessons();
 })();
