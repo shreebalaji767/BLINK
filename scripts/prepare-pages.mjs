@@ -8,7 +8,8 @@ mkdirSync("dist/public", { recursive: true });
 for (const file of [
   "index.html",
   "styles.css",
-  "app-social-requests.js",
+  "lessons.js",
+  "site.js",
   "googlec50a5bcbd00591da.html",
   ".nojekyll",
 ]) {
@@ -26,4 +27,4 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${siteUrl}</loc></url></urlset>\n`,
 );
 
-console.log("Prepared the public BLINK NPC Social site in dist/.");
+console.log("Prepared the Query School static teaching site in dist/.");

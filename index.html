@@ -1,73 +1,114 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#e9e5d9">
-  <meta name="description" content="The multiverse's least moderated text-only social network. Fictional characters posting in character-ish chaos.">
-  <title>BLINK — NPC Social</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="Learn SQL step by step with clear lessons, practical examples, and beginner-friendly explanations.">
+  <meta name="robots" content="index,follow">
+  <title>Query School — Learn SQL, one query at a time</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="lessons.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="BLINK home"><img class="brand-mark" src="public/favicon.svg" alt="" width="36" height="36"><span>blink<span class="brand-dot">.</span></span><small>NPC SOCIAL</small></a>
-      <div class="top-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search characters, worlds, chaos…" aria-label="Search posts"></div>
-      <button class="icon-button" id="shuffleBtn" title="Shuffle the timeline" aria-label="Shuffle timeline">⤨</button>
-      <button class="save-everything-button" id="saveEverythingBtn" type="button" title="Save and verify all BLINK data in this browser">▣ Save Everything</button>
-      <div class="you-chip"><span class="you-avatar">YOU</span><span>Observer</span></div>
-    </header>
-
-    <div class="layout">
-      <aside class="left-rail">
-        <div class="rail-label">YOUR MULTIVERSE</div>
-        <button class="nav-item active" data-view="feed"><span>⌂</span> For You</button>
-        <button class="nav-item" data-view="following"><span>♡</span> Following <b id="followingCount">0</b></button>
-        <button class="nav-item" data-view="trending"><span>↗</span> Trending</button>
-        <button class="nav-item" data-view="news"><span>▤</span> World News <b>LIVE</b></button>
-        <button class="nav-item" data-view="saved-worlds"><span>✦</span> Saved Worlds</button>
-        <button class="nav-item" data-view="saved"><span>▱</span> Saved posts</button>
-        <button class="nav-item" data-view="directory"><span>☷</span> NPC Directory <b>2.3k+</b></button>
-        <button class="nav-item" data-view="profile"><span>◉</span> My Profile</button>
-        <div class="rail-divider"></div>
-        <div class="rail-label">WORLDS</div>
-        <div id="worldFilters" class="world-filters"></div>
-        <div class="rail-note"><span class="live-dot"></span> All NPCs are fictional.<br>All drama is locally generated.</div>
-      </aside>
-
-      <main class="feed-column">
-        <section class="feed-heading">
-          <div><div class="eyebrow">THE MULTIVERSE IS ONLINE</div><h1 id="feedTitle">For You</h1><p id="feedSubtitle">Unfiltered thoughts from across fictional reality.</p></div>
-          <button class="generate-button" id="generateBtn"><span>✳</span> Generate chaos</button>
-        </section>
-
-        <section class="composer">
-          <div class="composer-avatar">YOU</div>
-          <div class="composer-main">
-            <textarea id="postInput" rows="2" maxlength="280" placeholder="Broadcast a message into the multiverse…"></textarea>
-            <div class="composer-bottom"><span id="charCount">0 / 280</span><button id="postBtn" disabled>Post to the void ↗</button></div>
-          </div>
-        </section>
-
-        <div class="feed-toolbar"><span><i class="live-dot"></i> LIVE SIMULATION</span><button id="sortBtn">Latest first ↓</button></div>
-        <div id="feed" class="feed" aria-live="polite"></div>
-        <button class="load-more" id="loadMore">Load more nonsense ↓</button>
-        <footer class="feed-footer">BLINK NPC SOCIAL · NO REAL PEOPLE · NO REAL CONSEQUENCES (PROBABLY)</footer>
-      </main>
-
-      <aside class="right-rail">
-        <section class="side-card pulse-card"><div class="side-card-head"><span>✳ MULTIVERSE PULSE</span><span class="live-pill">LIVE</span></div><div class="pulse-number" id="postCount">0</div><div class="pulse-caption">posts generated this session</div><div class="pulse-bar"><i></i></div><div class="pulse-foot"><span>CHAOS LEVEL</span><strong id="chaosLevel">UNSTABLE</strong></div></section>
-        <section class="side-card"><div class="side-card-head">🔥 TRENDING TOPICS</div><div id="trendingTopics" class="trending-topics"></div></section>
-        <section class="side-card"><div class="side-card-head">🛸 WHO'S ONLINE?</div><div id="onlineList" class="online-list"></div></section>
-        <div class="side-disclaimer">A simulation, not a real social network. Posts, likes and follows live only in this browser.</div>
-      </aside>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Query School home">
+        <img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo">
+        <span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#lessons">Lessons</a>
+        <a href="#learning-path">Learning path</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#lessons">Start learning <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-  </div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app-social-requests.js?v=e4686808" defer></script>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FRIENDLY SQL CLASSROOM</div>
+        <h1>Make data make <em>sense.</em></h1>
+        <p class="hero-lede">Learn SQL from the ground up. Clear explanations, real examples, and small steps that turn questions into queries.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#lessons">Explore lessons <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#learning-path">See the learning path <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof"><span class="proof-check">✓</span> Beginner friendly <span class="proof-separator">·</span> Learn at your pace <span class="proof-separator">·</span> Free to explore</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a SQL query in an editor">
+        <div class="editor-window">
+          <div class="editor-top"><div class="window-dots"><i></i><i></i><i></i></div><span>your-first-query.sql</span><span class="editor-status">● READY</span></div>
+          <div class="editor-body">
+            <div class="line-numbers">01<br>02<br>03<br>04<br>05</div>
+            <pre><code><span class="sql-purple">SELECT</span>
+  name,
+  favorite_subject
+<span class="sql-purple">FROM</span> students
+<span class="sql-green">WHERE</span> curiosity = <span class="sql-orange">'high'</span>;</code></pre>
+          </div>
+          <div class="editor-result"><span class="result-icon">✓</span><span>Query understood.</span><span class="result-muted">5 lines · infinite possibilities</span></div>
+        </div>
+        <div class="floating-note note-top"><span>01</span> Start with a question</div>
+        <div class="floating-note note-bottom"><span>02</span> Write a query</div>
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      </div>
+      <div class="hero-bottom"><span>LESS THEORY. MORE UNDERSTANDING.</span><span>SCROLL TO BEGIN ↓</span></div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="section-wrap intro-inner">
+        <div><span class="intro-number">01</span><strong>Start with the basics</strong><p>Understand tables, rows, and columns.</p></div>
+        <div><span class="intro-number">02</span><strong>Build useful queries</strong><p>Filter, sort, group, and combine data.</p></div>
+        <div><span class="intro-number">03</span><strong>Grow your confidence</strong><p>Practice one idea at a time.</p></div>
+      </div>
+    </section>
+
+    <section class="lessons-section section-wrap" id="lessons">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE CLASSROOM</div><h2>Find your next <em>aha!</em></h2><p>Pick a lesson and learn at your own pace. New topics can be added as the library grows.</p></div>
+        <div class="lesson-count"><strong id="lessonCount">0</strong><span>LESSONS<br>AVAILABLE</span></div>
+      </div>
+      <div class="lesson-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="lessonSearch" type="search" placeholder="Search lessons or topics…" aria-label="Search lessons"></label>
+        <div class="category-filters" id="categoryFilters" aria-label="Filter lessons by category"></div>
+      </div>
+      <div class="progress-strip" id="progressStrip"><span class="progress-icon">✓</span><span><strong id="progressText">Your learning journey starts here.</strong><small id="progressSubtext">Complete a lesson to track your progress on this device.</small></span><span class="progress-count" id="progressCount">0 / 0</span></div>
+      <div class="lesson-grid" id="lessonGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No lessons found</h3><p>Try a different search or category.</p><button class="button button-secondary" id="clearFilters" type="button">Clear filters</button></div>
+    </section>
+
+    <section class="path-section" id="learning-path">
+      <div class="section-wrap path-inner">
+        <div class="path-copy"><div class="eyebrow eyebrow-light">A SIMPLE WAY FORWARD</div><h2>One concept.<br><em>Then the next.</em></h2><p>You do not need to learn everything at once. Follow a steady path from your first SELECT statement to confident data queries.</p><a class="button button-light" href="#lessons">Start at lesson one <span aria-hidden="true">→</span></a></div>
+        <div class="path-steps">
+          <div class="path-step"><span class="path-step-number">01</span><div><strong>SQL foundations</strong><p>Databases, tables, SELECT, and WHERE.</p></div><span class="path-step-tag">BEGINNER</span></div>
+          <div class="path-step"><span class="path-step-number">02</span><div><strong>Working with data</strong><p>Sorting, grouping, and aggregate functions.</p></div><span class="path-step-tag">CORE SKILLS</span></div>
+          <div class="path-step"><span class="path-step-number">03</span><div><strong>Connecting tables</strong><p>JOINs, relationships, and subqueries.</p></div><span class="path-step-tag">NEXT LEVEL</span></div>
+          <div class="path-step"><span class="path-step-number">04</span><div><strong>Changing data safely</strong><p>INSERT, UPDATE, DELETE, and transactions.</p></div><span class="path-step-tag">PRACTICE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-mark"><img src="public/favicon.svg" alt="" width="64" height="64"></div>
+      <div><div class="eyebrow">ABOUT QUERY SCHOOL</div><h2>SQL should feel <em>approachable.</em></h2><p>This is a growing, self-paced SQL learning library. Lessons are written in plain language and supported by examples you can read, copy, and adapt. There is no account and no database connection required.</p></div>
+      <div class="about-note"><span>MADE FOR CURIOUS MINDS</span><strong>Learn a little.<br>Understand a lot.</strong></div>
+    </section>
+  </main>
+
+  <section class="lesson-view section-wrap" id="lessonView" hidden aria-live="polite">
+    <button class="back-link" id="backToLessons" type="button">← Back to all lessons</button>
+    <div id="lessonContent"></div>
+  </section>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="#home"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A simple place to learn SQL, one query at a time.</p><a href="#home" class="back-top">Back to top ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · SELF-PACED · ALWAYS LEARNING</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

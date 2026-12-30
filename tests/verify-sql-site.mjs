@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const html = readFileSync("index.html", "utf8");
+const app = readFileSync("site.js", "utf8");
+const css = readFileSync("styles.css", "utf8");
+const librarySource = readFileSync("lessons.js", "utf8");
+const context = { window: {} };
+vm.runInNewContext(librarySource, context);
+const lessons = context.window.SQL_LESSONS;
+
+assert.match(html, /<title>Query School/);
+assert.match(html, /id="home"/);
+assert.match(html, /id="lessons"/);
+assert.match(html, /id="learning-path"/);
+assert.match(html, /public\/favicon\.svg/);
+assert.match(html, /src="lessons\.js"/);
+assert.match(html, /src="site\.js"/);
+assert.ok(!html.includes("app-social-requests.js"), "old NPC social app must not load");
+assert.ok(Array.isArray(lessons) && lessons.length >= 6, "starter SQL lesson library must exist");
+assert.equal(new Set(lessons.map((lesson) => lesson.id)).size, lessons.length, "lesson IDs must be unique");
+for (const lesson of lessons) {
+  assert.ok(lesson.title && lesson.category && lesson.summary, "each lesson needs a title, category, and summary");
+  assert.ok(Array.isArray(lesson.sections) && lesson.sections.length, "each lesson needs teaching sections");
+  assert.ok(lesson.challenge?.question && lesson.challenge?.answer, "each lesson needs a practice question and answer");
+}
+for (const feature of ["renderFilters", "renderLessons", "openLesson", "data-complete-lesson", "data-copy-code", "data-reveal-answer"]) {
+  assert.ok(app.includes(feature), `missing learning feature: ${feature}`);
+}
+assert.ok(app.includes("localStorage") && app.includes("querySchoolCompletedLessons"), "lesson progress must persist locally");
+assert.ok(css.includes("@media(max-width:720px)") && css.includes("@media(max-width:380px)"), "responsive breakpoints are required");
+assert.ok(css.includes("prefers-reduced-motion"), "reduced-motion support is required");
+console.log("Query School content, interaction, accessibility, and responsive checks passed.");

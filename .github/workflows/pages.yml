@@ -1,4 +1,4 @@
-name: Deploy BLINK NPC Social to GitHub Pages
+name: Deploy Query School to GitHub Pages
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: blink-pages-${{ github.ref }}
+  group: query-school-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -27,12 +27,11 @@ jobs:
           node-version: 22
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Validate application
+      - name: Validate SQL teaching site
         run: |
-          node --check app-social-requests.js
-          node --check app.js
-          node tests/verify-static.mjs
-          node tests/verify-social-interactions.mjs
+          node --check lessons.js
+          node --check site.js
+          node tests/verify-sql-site.mjs
       - name: Prepare and verify public artifact
         run: |
           node scripts/prepare-pages.mjs
