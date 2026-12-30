@@ -4,77 +4,101 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbf9">
-  <meta name="description" content="Practice real SQL in your browser for free. Run SQLite queries, explore sample tables, and learn by experimenting.">
+  <meta name="description" content="Practise SQL for free with a browser-based SQLite playground, guided challenges, sample databases, and syntax references for popular SQL dialects.">
   <meta name="robots" content="index,follow">
   <title>SQL Lab — Practice SQL Online for Free | Query School</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lab-upgrade.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./" aria-label="Query School home">
-        <img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo">
-        <span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
-      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
-        <a href="lessons.html">Lessons</a>
-        <a href="learning-path.html">Learning path</a>
-        <a href="lab.html" aria-current="page">SQL Lab</a>
-        <a href="about.html">About</a>
-        <a class="nav-cta" href="lab.html">Practice SQL <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./" aria-label="Query School home"><img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo"><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="lessons.html">Lessons</a><a href="learning-path.html">Learning path</a><a href="lab.html" aria-current="page">SQL Lab</a><a href="about.html">About</a><a class="nav-cta" href="#workspace">Practice SQL <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
   <main id="main" class="lab-page section-wrap">
     <section class="lab-heading">
       <div class="eyebrow"><span class="eyebrow-dot"></span> FREE IN-BROWSER SQL PLAYGROUND</div>
-      <h1>Write a query.<br><em>See what happens.</em></h1>
-      <p>Experiment with real SQL in a tiny SQLite database that runs right here in your browser. No account, setup, or payment required.</p>
-      <div class="lab-trust"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Runs in your browser</span></div>
+      <h1>Learn SQL by<br><em>doing the work.</em></h1>
+      <p>Write real queries, explore a larger sample database, solve guided challenges, and look up syntax as you go. No account, setup, or payment required.</p>
+      <div class="lab-trust"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Runs in your browser</span><span>✓ 8 sample tables</span></div>
     </section>
-    <section class="lab-workspace" aria-label="SQL editor and results">
-      <div class="lab-toolbar">
-        <div class="lab-file"><span class="lab-file-dot"></span><span>playground.sql</span><span class="lab-dialect">SQLITE</span></div>
-        <div class="lab-actions"><button class="lab-button lab-reset" id="resetDatabase" type="button">↺ Reset data</button><button class="lab-button lab-run" id="runQuery" type="button" disabled>Run query <kbd>Ctrl ↵</kbd></button></div>
+
+    <section class="lab-workspace" id="workspace" aria-label="SQL editor and results">
+      <div class="lab-toolbar"><div class="lab-file"><span class="lab-file-dot"></span><span>playground.sql</span><span class="lab-dialect">SQLITE ENGINE</span></div>
+        <div class="lab-actions"><button class="lab-button lab-reset" id="resetDatabase" type="button">↺ Reset database</button><button class="lab-button lab-run" id="runQuery" type="button" disabled>Run query <kbd>Ctrl ↵</kbd></button></div>
       </div>
-      <div class="lab-editor-area">
-        <div class="lab-gutter" id="lineNumbers" aria-hidden="true">1<br>2<br>3<br>4<br>5</div>
-        <label class="sr-only" for="sqlEditor">Write your SQL query</label>
-        <textarea id="sqlEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editorHint">SELECT name, city, score
+      <div class="lab-editor-area"><div class="lab-gutter" id="lineNumbers" aria-hidden="true">1</div><label class="sr-only" for="sqlEditor">Write your SQL query</label><textarea id="sqlEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editorHint">SELECT name, city, score
 FROM students
 WHERE score >= 85
-ORDER BY score DESC;</textarea>
-      </div>
-      <div class="lab-editor-footer"><span id="engineStatus" role="status">Loading the SQL engine…</span><span id="editorHint">Tip: Press Ctrl + Enter to run your query.</span></div>
+ORDER BY score DESC;</textarea></div>
+      <div class="lab-editor-footer"><span id="engineStatus" role="status">Loading the SQL engine…</span><span id="editorHint">Tip: Press Ctrl + Enter to run. Tab inserts spaces.</span></div>
       <div class="lab-result-head"><div><span class="result-eyebrow">OUTPUT</span><h2>Query results</h2></div><span class="lab-result-meta" id="resultMeta">Waiting for your query</span></div>
-      <div class="lab-results" id="queryResults" aria-live="polite"><div class="lab-placeholder"><span>⌁</span><strong>Your results will appear here</strong><p>Run the example query or write your own SQL above.</p></div></div>
+      <div class="lab-results" id="queryResults" aria-live="polite"><div class="lab-placeholder"><span>⌁</span><strong>Your results will appear here</strong><p>Run a query or choose an example below.</p></div></div>
     </section>
+
     <section class="lab-side-grid">
-      <div class="lab-panel">
-        <div class="lab-panel-head"><div><div class="eyebrow">START EXPLORING</div><h2>Try an example</h2></div></div>
+      <div class="lab-panel"><div class="lab-panel-head"><div><div class="eyebrow">START EXPLORING</div><h2>Example queries</h2></div></div>
         <div class="example-list">
-          <button type="button" class="example-query" data-query="SELECT * FROM students;"> <span><strong>Show all students</strong><small>SELECT · view every row</small></span><b>↗</b></button>
-          <button type="button" class="example-query" data-query="SELECT name, score FROM students WHERE score >= 85 ORDER BY score DESC;"> <span><strong>Filter high scores</strong><small>WHERE · ORDER BY</small></span><b>↗</b></button>
-          <button type="button" class="example-query" data-query="SELECT city, COUNT(*) AS student_count FROM students GROUP BY city ORDER BY student_count DESC;"> <span><strong>Count students by city</strong><small>GROUP BY · COUNT</small></span><b>↗</b></button>
-          <button type="button" class="example-query" data-query="SELECT students.name, courses.course_name, enrollments.grade FROM enrollments JOIN students ON students.id = enrollments.student_id JOIN courses ON courses.id = enrollments.course_id ORDER BY students.name;"> <span><strong>Join related tables</strong><small>JOIN · combine data</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT * FROM students;"><span><strong>Show all students</strong><small>SELECT · every row</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT name, score FROM students WHERE score >= 85 ORDER BY score DESC;"><span><strong>Filter high scores</strong><small>WHERE · ORDER BY</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT city, COUNT(*) AS student_count FROM students GROUP BY city ORDER BY student_count DESC;"><span><strong>Group students by city</strong><small>GROUP BY · COUNT</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT s.name, c.course_name, e.grade FROM enrollments e JOIN students s ON s.id = e.student_id JOIN courses c ON c.id = e.course_id ORDER BY s.name;"><span><strong>Join three tables</strong><small>INNER JOIN · relationships</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="WITH city_scores AS (SELECT city, AVG(score) AS average_score FROM students GROUP BY city) SELECT city, ROUND(average_score, 1) AS average_score FROM city_scores ORDER BY average_score DESC;"><span><strong>Use a CTE</strong><small>WITH · common table expression</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT name, score, RANK() OVER (ORDER BY score DESC) AS score_rank FROM students ORDER BY score_rank;"><span><strong>Rank student scores</strong><small>RANK · window function</small></span><b>↗</b></button>
+          <button type="button" class="example-query" data-query="SELECT p.product_name, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN products p ON p.id = oi.product_id GROUP BY p.id, p.product_name ORDER BY units_sold DESC;"><span><strong>Analyse product sales</strong><small>JOIN · SUM · GROUP BY</small></span><b>↗</b></button>
         </div>
       </div>
-      <div class="lab-panel schema-panel">
-        <div class="lab-panel-head"><div><div class="eyebrow">YOUR SAMPLE DATABASE</div><h2>Tables & columns</h2></div><span class="schema-badge">3 TABLES</span></div>
+      <div class="lab-panel schema-panel"><div class="lab-panel-head"><div><div class="eyebrow">YOUR SAMPLE DATABASE</div><h2>Tables & columns</h2></div><span class="schema-badge">8 TABLES</span></div>
         <div class="schema-table"><div><strong>students</strong><small>id · name · city · score</small></div><span>8 rows</span></div>
         <div class="schema-table"><div><strong>courses</strong><small>id · course_name · instructor</small></div><span>4 rows</span></div>
         <div class="schema-table"><div><strong>enrollments</strong><small>id · student_id · course_id · grade</small></div><span>12 rows</span></div>
-        <p class="schema-note">The sample database resets when you reload this page. You can also use Reset data at any time.</p>
+        <div class="schema-table"><div><strong>departments</strong><small>id · department_name · location</small></div><span>4 rows</span></div>
+        <div class="schema-table"><div><strong>employees</strong><small>id · name · department_id · salary · hire_date · manager_id</small></div><span>8 rows</span></div>
+        <div class="schema-table"><div><strong>customers</strong><small>id · name · city · email</small></div><span>5 rows</span></div>
+        <div class="schema-table"><div><strong>products</strong><small>id · product_name · category · price · stock</small></div><span>6 rows</span></div>
+        <div class="schema-table"><div><strong>orders / order_items</strong><small>orders: id · customer_id · order_date · status<br>order_items: id · order_id · product_id · quantity</small></div><span>5 / 8 rows</span></div>
+        <p class="schema-note">Use the tables together to practise joins, subqueries, grouping, CTEs, and window functions. Reset data restores the original sample database.</p>
       </div>
     </section>
-    <section class="lab-footnote"><span>GOOD TO KNOW</span><p>This playground uses SQLite syntax. Queries run locally in your browser; there is no database server and your practice data is not uploaded. The sample database resets when you refresh.</p><a href="lessons.html">Need a refresher? Browse the lessons →</a></section>
+
+    <section class="lab-panel challenge-panel" id="challenges">
+      <div class="lab-panel-head"><div><div class="eyebrow">LEARN BY SOLVING</div><h2>Guided SQL challenges</h2><p class="lab-section-copy">Choose a task, write your own query in the editor, then check whether its result matches the expected answer.</p></div><span class="schema-badge">12 EXERCISES</span></div>
+      <div class="challenge-layout">
+        <div class="challenge-picker"><label for="challengeSelect">Choose a challenge</label><select id="challengeSelect"><option value="0">1 · Find students in Delhi</option></select><div class="challenge-level" id="challengeLevel">BEGINNER · SELECT & WHERE</div><h3 id="challengeTitle">Find students in Delhi</h3><p id="challengePrompt">Return the names and scores of students who live in Delhi. Sort by score from highest to lowest.</p><div class="challenge-actions"><button class="lab-button" id="showHint" type="button">Show hint</button><button class="lab-button lab-run" id="loadChallenge" type="button">Load starter query</button></div><p class="challenge-hint" id="challengeHint" hidden></p><button class="check-answer" id="checkAnswer" type="button" disabled>Check my answer</button><p class="challenge-feedback" id="challengeFeedback" role="status">Run the SQL engine first, then try a challenge.</p></div>
+        <div class="challenge-guide"><span class="result-eyebrow">HOW IT WORKS</span><ol><li>Pick a challenge and read the task.</li><li>Write a query in the editor above.</li><li>Run it to inspect your results.</li><li>Choose “Check my answer” to compare your result with the expected output.</li></ol><p>There can be more than one valid SQL query for a task. The checker compares the returned columns and values, not the exact text of your SQL.</p></div>
+      </div>
+    </section>
+
+    <section class="lab-panel syntax-panel" id="syntax">
+      <div class="lab-panel-head"><div><div class="eyebrow">QUICK REFERENCE</div><h2>SQL syntax library</h2><p class="lab-section-copy">Common statements and functions you can practise in this lab.</p></div></div>
+      <div class="syntax-grid">
+        <article><h3>Querying & filtering</h3><code>SELECT · DISTINCT · WHERE</code><code>AND · OR · NOT · IN</code><code>BETWEEN · LIKE · IS NULL</code><code>ORDER BY · LIMIT · OFFSET</code></article>
+        <article><h3>Grouping & joins</h3><code>COUNT · SUM · AVG · MIN · MAX</code><code>GROUP BY · HAVING</code><code>INNER · LEFT · CROSS JOIN</code><code>UNION · INTERSECT · EXCEPT</code></article>
+        <article><h3>Advanced queries</h3><code>WITH · recursive CTEs</code><code>ROW_NUMBER · RANK · DENSE_RANK</code><code>LAG · LEAD · OVER · PARTITION BY</code><code>CASE · COALESCE · NULLIF</code></article>
+        <article><h3>Data & schema</h3><code>INSERT · UPDATE · DELETE</code><code>CREATE · ALTER · DROP TABLE</code><code>PRIMARY KEY · FOREIGN KEY</code><code>UNIQUE · CHECK · NOT NULL</code></article>
+        <article><h3>Text, numbers & dates</h3><code>UPPER · LOWER · TRIM · REPLACE</code><code>LENGTH · SUBSTR · INSTR</code><code>ROUND · ABS · MAX · MIN</code><code>DATE · TIME · DATETIME · STRFTIME</code></article>
+        <article><h3>Useful SQLite tools</h3><code>PRAGMA table_info('table')</code><code>CAST(value AS INTEGER)</code><code>CREATE INDEX · EXPLAIN QUERY PLAN</code><code>Transactions: BEGIN · COMMIT · ROLLBACK</code></article>
+      </div>
+    </section>
+
+    <section class="lab-panel dialect-panel" id="dialects">
+      <div class="lab-panel-head"><div><div class="eyebrow">DIALECT GUIDE</div><h2>SQLite, MySQL, PostgreSQL & SQL Server</h2><p class="lab-section-copy">SQL concepts transfer between databases, but some functions and syntax are different.</p></div></div>
+      <div class="dialect-notice"><strong>Execution note:</strong> This free playground runs SQLite in your browser. MySQL, PostgreSQL, and SQL Server examples below are learning references only; switch to the matching database engine to execute vendor-specific syntax.</div>
+      <div class="dialect-table-wrap"><table class="dialect-table"><thead><tr><th>Task</th><th>SQLite</th><th>MySQL</th><th>PostgreSQL</th><th>SQL Server</th></tr></thead><tbody>
+        <tr><th>Limit rows</th><td><code>LIMIT 5</code></td><td><code>LIMIT 5</code></td><td><code>LIMIT 5</code></td><td><code>TOP 5</code></td></tr>
+        <tr><th>Current date</th><td><code>DATE('now')</code></td><td><code>CURRENT_DATE()</code></td><td><code>CURRENT_DATE</code></td><td><code>CAST(GETDATE() AS date)</code></td></tr>
+        <tr><th>String length</th><td><code>LENGTH(name)</code></td><td><code>CHAR_LENGTH(name)</code></td><td><code>LENGTH(name)</code></td><td><code>LEN(name)</code></td></tr>
+        <tr><th>Auto ID</th><td><code>INTEGER PRIMARY KEY</code></td><td><code>AUTO_INCREMENT</code></td><td><code>GENERATED ... AS IDENTITY</code></td><td><code>IDENTITY(1,1)</code></td></tr>
+        <tr><th>Concatenate</th><td><code>name || city</code></td><td><code>CONCAT(name, city)</code></td><td><code>name || city</code></td><td><code>CONCAT(name, city)</code></td></tr>
+      </tbody></table></div>
+      <p class="dialect-foot">This is a quick comparison, not a complete compatibility matrix. Versions and settings can affect supported syntax.</p>
+    </section>
+
+    <section class="lab-footnote"><span>GOOD TO KNOW</span><p>SQL.js runs SQLite locally in your browser. Your queries and practice data are not uploaded. The engine is downloaded from a public CDN, so an internet connection is needed to start the lab. Refreshing the page restores the sample database.</p><a href="lessons.html">Need a refresher? Browse the lessons →</a></section>
   </main>
   <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A simple place to learn SQL, one query at a time.</p><a href="./" class="back-top">Home ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · SELF-PACED · ALWAYS LEARNING</span></div></footer>
-  <script src="nav.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js" defer></script>
-  <script src="lab.js" defer></script>
-</body>
-</html>
+  <script src="nav.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js" defer></script><script src="lab.js" defer></script>
+</body></html>

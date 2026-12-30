@@ -1,160 +1,112 @@
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
-  const editor = $("#sqlEditor");
-  const runButton = $("#runQuery");
-  const results = $("#queryResults");
-  const status = $("#engineStatus");
-  const meta = $("#resultMeta");
-  const lineNumbers = $("#lineNumbers");
-  let db = null;
-  let SQL = null;
-  const sampleSetup = [
+  const editor = $("#sqlEditor"), runButton = $("#runQuery"), results = $("#queryResults");
+  const status = $("#engineStatus"), meta = $("#resultMeta"), lineNumbers = $("#lineNumbers");
+  const challengeSelect = $("#challengeSelect"), checkButton = $("#checkAnswer");
+  let db = null, SQL = null;
+
+  const setup = [
     "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL, score INTEGER NOT NULL);",
-    "INSERT INTO students (name, city, score) VALUES ('Aarav Sharma','Delhi',92),('Mia Patel','Mumbai',88),('Kabir Singh','Delhi',76),('Anaya Rao','Bengaluru',95),('Ishaan Mehta','Pune',81),('Sara Khan','Mumbai',89),('Dev Nair','Kochi',72),('Riya Das','Kolkata',97);",
+    "INSERT INTO students VALUES (1,'Aarav Sharma','Delhi',92),(2,'Mia Patel','Mumbai',88),(3,'Kabir Singh','Delhi',76),(4,'Anaya Rao','Bengaluru',95),(5,'Ishaan Mehta','Pune',81),(6,'Sara Khan','Mumbai',89),(7,'Dev Nair','Kochi',72),(8,'Riya Das','Kolkata',97);",
     "CREATE TABLE courses (id INTEGER PRIMARY KEY, course_name TEXT NOT NULL, instructor TEXT NOT NULL);",
-    "INSERT INTO courses (course_name, instructor) VALUES ('SQL Basics','Alex Morgan'),('Data Analysis','Jamie Lee'),('Database Design','Taylor Kim'),('Python for Data','Jordan Reed');",
+    "INSERT INTO courses VALUES (1,'SQL Basics','Alex Morgan'),(2,'Data Analysis','Jamie Lee'),(3,'Database Design','Taylor Kim'),(4,'Python for Data','Jordan Reed');",
     "CREATE TABLE enrollments (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, course_id INTEGER NOT NULL, grade TEXT NOT NULL, FOREIGN KEY(student_id) REFERENCES students(id), FOREIGN KEY(course_id) REFERENCES courses(id));",
-    "INSERT INTO enrollments (student_id, course_id, grade) VALUES (1,1,'A'),(1,2,'A'),(2,1,'B'),(2,3,'A'),(3,1,'C'),(4,2,'A'),(4,4,'A'),(5,1,'B'),(6,2,'A'),(7,3,'B'),(8,1,'A'),(8,4,'A');"
+    "INSERT INTO enrollments VALUES (1,1,1,'A'),(2,1,2,'A'),(3,2,1,'B'),(4,2,3,'A'),(5,3,1,'C'),(6,4,2,'A'),(7,4,4,'A'),(8,5,1,'B'),(9,6,2,'A'),(10,7,3,'B'),(11,8,1,'A'),(12,8,4,'A');",
+    "CREATE TABLE departments (id INTEGER PRIMARY KEY, department_name TEXT NOT NULL, location TEXT NOT NULL);",
+    "INSERT INTO departments VALUES (1,'Engineering','Delhi'),(2,'Sales','Mumbai'),(3,'Finance','Bengaluru'),(4,'People','Pune');",
+    "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT NOT NULL, department_id INTEGER, salary INTEGER NOT NULL, hire_date TEXT NOT NULL, manager_id INTEGER, FOREIGN KEY(department_id) REFERENCES departments(id));",
+    "INSERT INTO employees VALUES (1,'Neha Kapoor',1,95000,'2020-03-15',NULL),(2,'Arjun Verma',1,72000,'2021-07-01',1),(3,'Priya Shah',2,68000,'2019-11-20',NULL),(4,'Rohan Das',2,54000,'2022-02-10',3),(5,'Ira Menon',3,88000,'2018-06-05',NULL),(6,'Karan Joshi',3,61000,'2023-01-16',5),(7,'Tara Bose',4,59000,'2021-09-12',NULL),(8,'Vikram Rao',1,81000,'2017-04-22',1);",
+    "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL, email TEXT NOT NULL UNIQUE);",
+    "INSERT INTO customers VALUES (1,'Aditi Jain','Delhi','aditi@example.com'),(2,'Rahul Nair','Mumbai','rahul@example.com'),(3,'Meera Iyer','Chennai','meera@example.com'),(4,'Sameer Khan','Delhi','sameer@example.com'),(5,'Pooja Roy','Kolkata','pooja@example.com');",
+    "CREATE TABLE products (id INTEGER PRIMARY KEY, product_name TEXT NOT NULL, category TEXT NOT NULL, price REAL NOT NULL, stock INTEGER NOT NULL);",
+    "INSERT INTO products VALUES (1,'Keyboard','Accessories',1499,35),(2,'Mouse','Accessories',799,60),(3,'Monitor','Displays',12499,12),(4,'Laptop Stand','Accessories',1899,24),(5,'Webcam','Cameras',3499,18),(6,'Headphones','Audio',2599,30);",
+    "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, order_date TEXT NOT NULL, status TEXT NOT NULL, FOREIGN KEY(customer_id) REFERENCES customers(id));",
+    "INSERT INTO orders VALUES (1,1,'2026-01-04','shipped'),(2,2,'2026-01-08','delivered'),(3,1,'2026-02-12','delivered'),(4,3,'2026-02-20','processing'),(5,5,'2026-03-03','shipped');",
+    "CREATE TABLE order_items (id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL, product_id INTEGER NOT NULL, quantity INTEGER NOT NULL, FOREIGN KEY(order_id) REFERENCES orders(id), FOREIGN KEY(product_id) REFERENCES products(id));",
+    "INSERT INTO order_items VALUES (1,1,1,2),(2,1,2,1),(3,2,3,1),(4,2,6,2),(5,3,4,1),(6,3,5,1),(7,4,2,3),(8,5,1,1);"
   ];
-  function makeSampleDatabase() {
-    const next = new SQL.Database();
-    sampleSetup.forEach((statement) => next.run(statement));
-    if (db) db.close();
-    db = next;
+
+  const challenges = [
+    {title:"Find students in Delhi",level:"BEGINNER · SELECT & WHERE",prompt:"Return the names and scores of students who live in Delhi. Sort by score from highest to lowest.",hint:"Select name and score from students. Filter city to Delhi, then sort score descending.",starter:"SELECT name, score\nFROM students\nWHERE city = 'Delhi'\nORDER BY score DESC;",answer:"SELECT name, score FROM students WHERE city = 'Delhi' ORDER BY score DESC;"},
+    {title:"Find top three scores",level:"BEGINNER · ORDER BY & LIMIT",prompt:"Show the three highest-scoring students with their names and scores.",hint:"Sort score descending and limit the result to three rows.",starter:"SELECT name, score\nFROM students\nORDER BY score DESC\nLIMIT 3;",answer:"SELECT name, score FROM students ORDER BY score DESC LIMIT 3;"},
+    {title:"Count students per city",level:"BEGINNER · GROUP BY",prompt:"Return each city and the number of students living there. Sort from most students to fewest.",hint:"GROUP BY city and use COUNT(*).",starter:"SELECT city, COUNT(*) AS student_count\nFROM students\nGROUP BY city\nORDER BY student_count DESC;",answer:"SELECT city, COUNT(*) AS student_count FROM students GROUP BY city ORDER BY student_count DESC;"},
+    {title:"Find departments with high average salary",level:"INTERMEDIATE · HAVING",prompt:"Show departments whose average employee salary is greater than 70000. Return department name and average salary.",hint:"Join employees to departments, group by department, and filter groups with HAVING AVG(salary) > 70000.",starter:"SELECT d.department_name, AVG(e.salary) AS average_salary\nFROM employees e\nJOIN departments d ON d.id = e.department_id\nGROUP BY d.id, d.department_name\nHAVING AVG(e.salary) > 70000;",answer:"SELECT d.department_name, AVG(e.salary) AS average_salary FROM employees e JOIN departments d ON d.id = e.department_id GROUP BY d.id, d.department_name HAVING AVG(e.salary) > 70000;"},
+    {title:"List every employee and department",level:"INTERMEDIATE · INNER JOIN",prompt:"Return employee names alongside their department names, sorted alphabetically by employee.",hint:"Join employees.department_id to departments.id.",starter:"SELECT e.name, d.department_name\nFROM employees e\nJOIN departments d ON d.id = e.department_id\nORDER BY e.name;",answer:"SELECT e.name, d.department_name FROM employees e JOIN departments d ON d.id = e.department_id ORDER BY e.name;"},
+    {title:"Keep customers with no orders",level:"INTERMEDIATE · LEFT JOIN & NULL",prompt:"Find customers who have never placed an order. Return customer name only.",hint:"LEFT JOIN customers to orders, then filter rows where the order ID is NULL.",starter:"SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;",answer:"SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;"},
+    {title:"Find products above average price",level:"INTERMEDIATE · SUBQUERY",prompt:"Return product names and prices for products priced above the overall average product price.",hint:"Compare price to a scalar subquery selecting AVG(price) from products.",starter:"SELECT product_name, price\nFROM products\nWHERE price > (SELECT AVG(price) FROM products)\nORDER BY price DESC;",answer:"SELECT product_name, price FROM products WHERE price > (SELECT AVG(price) FROM products) ORDER BY price DESC;"},
+    {title:"Label employee salary bands",level:"INTERMEDIATE · CASE",prompt:"Return each employee name and a salary_band: High for salary at least 80000, otherwise Standard.",hint:"Use CASE WHEN salary >= 80000 THEN 'High' ELSE 'Standard' END.",starter:"SELECT name, CASE WHEN salary >= 80000 THEN 'High' ELSE 'Standard' END AS salary_band\nFROM employees\nORDER BY name;",answer:"SELECT name, CASE WHEN salary >= 80000 THEN 'High' ELSE 'Standard' END AS salary_band FROM employees ORDER BY name;"},
+    {title:"Calculate order value",level:"ADVANCED · MULTI-TABLE JOIN",prompt:"Return each order ID and its total value, calculated from quantity multiplied by product price.",hint:"Join orders to order_items and products. SUM(quantity * price), grouped by order ID.",starter:"SELECT o.id AS order_id, SUM(oi.quantity * p.price) AS order_total\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p ON p.id = oi.product_id\nGROUP BY o.id\nORDER BY o.id;",answer:"SELECT o.id AS order_id, SUM(oi.quantity * p.price) AS order_total FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id GROUP BY o.id ORDER BY o.id;"},
+    {title:"Rank employees by salary",level:"ADVANCED · WINDOW FUNCTION",prompt:"Return employee name, salary, and rank ordered by salary from highest to lowest. Keep equal salaries at the same rank.",hint:"Use RANK() OVER (ORDER BY salary DESC).",starter:"SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS salary_rank\nFROM employees\nORDER BY salary_rank;",answer:"SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS salary_rank FROM employees ORDER BY salary_rank;"},
+    {title:"Use a CTE for city averages",level:"ADVANCED · CTE",prompt:"Use a WITH clause to calculate average student score per city, then return cities with an average score of at least 85.",hint:"Create a CTE that groups students by city and calculates AVG(score). Query that CTE with a WHERE clause.",starter:"WITH city_scores AS (\n  SELECT city, AVG(score) AS average_score\n  FROM students GROUP BY city\n)\nSELECT city, ROUND(average_score, 1) AS average_score\nFROM city_scores\nWHERE average_score >= 85;",answer:"WITH city_scores AS (SELECT city, AVG(score) AS average_score FROM students GROUP BY city) SELECT city, ROUND(average_score, 1) AS average_score FROM city_scores WHERE average_score >= 85;"},
+    {title:"Find each employee's department salary rank",level:"ADVANCED · PARTITION BY",prompt:"Return employee name, department ID, salary, and salary rank within their own department.",hint:"Use RANK() OVER (PARTITION BY department_id ORDER BY salary DESC).",starter:"SELECT name, department_id, salary,\n  RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS department_rank\nFROM employees\nORDER BY department_id, department_rank;",answer:"SELECT name, department_id, salary, RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS department_rank FROM employees ORDER BY department_id, department_rank;"}
+  ];
+
+  function setStatus(message, state="ready") { status.textContent = message; status.dataset.state = state; }
+  function clearResults() { results.replaceChildren(); }
+  function showMessage(title, detail, kind="") {
+    clearResults(); const box=document.createElement("div"); box.className="lab-message "+kind;
+    const h=document.createElement("strong"); h.textContent=title; const p=document.createElement("p"); p.textContent=detail;
+    box.append(h,p); results.append(box);
   }
-  function setStatus(message, state) {
-    status.textContent = message;
-    status.dataset.state = state || "ready";
+  function renderTable(columns, rows) {
+    const wrap=document.createElement("div"); wrap.className="result-table-wrap";
+    const table=document.createElement("table"); table.className="result-table";
+    const thead=document.createElement("thead"), hr=document.createElement("tr");
+    columns.forEach(c=>{const th=document.createElement("th");th.textContent=c;hr.append(th);}); thead.append(hr);
+    const tbody=document.createElement("tbody");
+    rows.slice(0,500).forEach(row=>{const tr=document.createElement("tr");row.forEach(v=>{const td=document.createElement("td");td.textContent=v===null?"NULL":String(v);if(v===null)td.className="null-value";tr.append(td);});tbody.append(tr);});
+    table.append(thead,tbody);wrap.append(table);results.append(wrap);
+    if(rows.length>500){const note=document.createElement("p");note.className="result-limit-note";note.textContent="Showing first 500 rows for readability.";results.append(note);}
   }
-  function clearResults() {
-    results.replaceChildren();
-  }
-  function showMessage(title, detail, kind) {
-    clearResults();
-    const box = document.createElement("div");
-    box.className = "lab-message " + (kind || "");
-    const heading = document.createElement("strong");
-    heading.textContent = title;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = detail;
-    box.append(heading, paragraph);
-    results.append(box);
-  }
-  function addTable(columns, values) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "result-table-wrap";
-    const table = document.createElement("table");
-    table.className = "result-table";
-    const thead = document.createElement("thead");
-    const headRow = document.createElement("tr");
-    columns.forEach((column) => {
-      const th = document.createElement("th");
-      th.textContent = column;
-      headRow.append(th);
-    });
-    thead.append(headRow);
-    const tbody = document.createElement("tbody");
-    values.forEach((row) => {
-      const tr = document.createElement("tr");
-      row.forEach((value) => {
-        const td = document.createElement("td");
-        td.textContent = value === null ? "NULL" : String(value);
-        if (value === null) td.className = "null-value";
-        tr.append(td);
-      });
-      tbody.append(tr);
-    });
-    table.append(thead, tbody);
-    wrapper.append(table);
-    results.append(wrapper);
+  function execute(query) {
+    const statement = query.trim(); if(!statement) throw new Error("Write a SQL statement first.");
+    return db.exec(statement);
   }
   function runQuery() {
-    if (!db) return;
-    const query = editor.value.trim();
-    if (!query) {
-      showMessage("Nothing to run yet", "Write a SQL statement in the editor, then try again.", "lab-error");
-      return;
-    }
+    if(!db)return;
     try {
-      const output = db.exec(query);
-      clearResults();
-      if (!output.length) {
-        const message = document.createElement("div");
-        message.className = "lab-success";
-        message.textContent = "✓ Query executed successfully. No rows were returned.";
-        results.append(message);
-        meta.textContent = "Statement completed";
-      } else {
-        let rowCount = 0;
-        output.forEach((item) => {
-          addTable(item.columns, item.values);
-          rowCount += item.values.length;
-        });
-        meta.textContent = rowCount + (rowCount === 1 ? " row returned" : " rows returned");
-      }
-      setStatus("SQL engine ready · query completed", "success");
-    } catch (error) {
-      showMessage("SQL error", error.message || "Check your query and try again.", "lab-error");
-      meta.textContent = "Query needs attention";
-      setStatus("Query error · edit and try again", "error");
-    }
+      const output=execute(editor.value);clearResults();
+      if(!output.length){const msg=document.createElement("div");msg.className="lab-success";msg.textContent="✓ Query executed successfully. No rows were returned.";results.append(msg);meta.textContent="Statement completed";}
+      else {let count=0;output.forEach(item=>{renderTable(item.columns,item.values);count+=item.values.length;});meta.textContent=count+(count===1?" row returned":" rows returned");}
+      setStatus("SQLite ready · query completed","success");
+    } catch(error){showMessage("SQL error",error.message||"Check your query and try again.","lab-error");meta.textContent="Query needs attention";setStatus("Query error · edit and try again","error");}
   }
-  function updateLineNumbers() {
-    const count = editor.value.split("\n").length;
-    lineNumbers.innerHTML = Array.from({ length: count }, (_, index) => index + 1).join("<br>");
-    lineNumbers.scrollTop = editor.scrollTop;
-  }
-  runButton.addEventListener("click", runQuery);
-  $("#resetDatabase").addEventListener("click", () => {
-    if (!SQL) return;
-    makeSampleDatabase();
-    editor.value = "SELECT name, city, score\nFROM students\nWHERE score >= 85\nORDER BY score DESC;";
-    updateLineNumbers();
-    clearResults();
-    meta.textContent = "Sample data restored";
-    showMessage("Database reset", "The original sample tables and rows have been restored.", "lab-success");
-    setStatus("SQL engine ready · sample data restored", "success");
-  });
-  editor.addEventListener("input", updateLineNumbers);
-  editor.addEventListener("scroll", updateLineNumbers);
-  editor.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
-      event.preventDefault();
-      runQuery();
+  function updateLines(){const count=editor.value.split("\n").length;lineNumbers.textContent=Array.from({length:count},(_,i)=>i+1).join("\n");lineNumbers.scrollTop=editor.scrollTop;}
+  function makeDatabase(){const next=new SQL.Database();setup.forEach(sql=>next.run(sql));next.run("PRAGMA foreign_keys = ON;");if(db)db.close();db=next;runButton.disabled=false;checkButton.disabled=false;}
+  function normalise(value){return value===null?"<NULL>":String(value);}
+  function sameResult(actual, expected){
+    if(actual.length!==expected.length)return false;
+    for(let i=0;i<actual.length;i++){
+      if(actual[i].columns.length!==expected[i].columns.length||actual[i].values.length!==expected[i].values.length)return false;
+      if(actual[i].columns.some((c,j)=>c.toLowerCase()!==expected[i].columns[j].toLowerCase()))return false;
+      for(let r=0;r<actual[i].values.length;r++)for(let c=0;c<actual[i].values[r].length;c++)if(normalise(actual[i].values[r][c])!==normalise(expected[i].values[r][c]))return false;
     }
-    if (event.key === "Tab") {
-      event.preventDefault();
-      const start = editor.selectionStart;
-      editor.setRangeText("  ", start, editor.selectionEnd, "end");
-      updateLineNumbers();
-    }
-  });
-  document.querySelectorAll("[data-query]").forEach((button) => {
-    button.addEventListener("click", () => {
-      editor.value = button.dataset.query;
-      updateLineNumbers();
-      editor.focus();
-      editor.setSelectionRange(editor.value.length, editor.value.length);
-    });
-  });
-  updateLineNumbers();
-  if (!window.initSqlJs) {
-    setStatus("SQL engine could not load · check your internet connection", "error");
-    showMessage("Could not load the SQL engine", "The free SQLite engine is delivered from a public CDN. Check your connection and refresh this page.", "lab-error");
-    return;
+    return true;
   }
-  window.initSqlJs({ locateFile: (file) => "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/" + file })
-    .then((engine) => {
-      SQL = engine;
-      makeSampleDatabase();
-      runButton.disabled = false;
-      setStatus("SQL engine ready · SQLite running in your browser", "success");
-      meta.textContent = "Sample database ready";
-      runQuery();
-    })
-    .catch((error) => {
-      setStatus("SQL engine failed to start", "error");
-      showMessage("Could not start SQLite", error.message || "Refresh the page and try again.", "lab-error");
-    });
+  function renderChallenge(){
+    const item=challenges[Number(challengeSelect.value)||0];
+    $("#challengeLevel").textContent=item.level;$("#challengeTitle").textContent=item.title;$("#challengePrompt").textContent=item.prompt;
+    $("#challengeHint").hidden=true;$("#challengeHint").textContent="Hint: "+item.hint;
+    $("#challengeFeedback").textContent="Write your query in the editor, run it, then check your answer.";
+  }
+  challenges.forEach((item,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=(index+1)+" · "+item.title;challengeSelect.append(option);});
+  challengeSelect.addEventListener("change",renderChallenge);
+  $("#showHint").addEventListener("click",()=>{$("#challengeHint").hidden=!$("#challengeHint").hidden;});
+  $("#loadChallenge").addEventListener("click",()=>{editor.value=challenges[Number(challengeSelect.value)].starter;updateLines();editor.focus();$("#challengeFeedback").textContent="Starter query loaded. Edit it or run it as-is.";});
+  checkButton.addEventListener("click",()=>{
+    if(!db)return;
+    try{const actual=execute(editor.value);const expected=execute(challenges[Number(challengeSelect.value)].answer);
+      if(sameResult(actual,expected)){$("#challengeFeedback").textContent="✓ Correct! Your query returns the expected columns and values.";$("#challengeFeedback").dataset.state="success";}
+      else{$("#challengeFeedback").textContent="Not quite yet. Compare your columns, rows, filters, and sort order with the task, then try again." ;$("#challengeFeedback").dataset.state="error";}
+    }catch(error){$("#challengeFeedback").textContent="SQL error: "+error.message;$("#challengeFeedback").dataset.state="error";}
+  });
+  runButton.addEventListener("click",runQuery);
+  $("#resetDatabase").addEventListener("click",()=>{if(!SQL)return;makeDatabase();editor.value="SELECT name, city, score\nFROM students\nWHERE score >= 85\nORDER BY score DESC;";updateLines();clearResults();meta.textContent="Sample data restored";showMessage("Database reset","All eight sample tables and their original rows have been restored.","lab-success");setStatus("SQLite ready · sample data restored","success");$("#challengeFeedback").textContent="Database restored. Continue with a challenge.";});
+  editor.addEventListener("input",updateLines);editor.addEventListener("scroll",updateLines);
+  editor.addEventListener("keydown",event=>{if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){event.preventDefault();runQuery();}if(event.key==="Tab"){event.preventDefault();editor.setRangeText("  ",editor.selectionStart,editor.selectionEnd,"end");updateLines();}});
+  document.querySelectorAll("[data-query]").forEach(button=>button.addEventListener("click",()=>{editor.value=button.dataset.query;updateLines();editor.focus();editor.setSelectionRange(editor.value.length,editor.value.length);}));
+  updateLines();renderChallenge();
+  if(!window.initSqlJs){setStatus("SQL engine could not load · check your internet connection","error");showMessage("Could not load the SQL engine","The SQLite engine is delivered from a public CDN. Check your connection and refresh this page.","lab-error");return;}
+  window.initSqlJs({locateFile:file=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/"+file}).then(engine=>{SQL=engine;makeDatabase();setStatus("SQLite ready · running locally in your browser","success");meta.textContent="8 sample tables ready";runQuery();}).catch(error=>{setStatus("SQL engine failed to start","error");showMessage("Could not start SQLite",error.message||"Refresh the page and try again.","lab-error");});
 })();
