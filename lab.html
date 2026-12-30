@@ -8,7 +8,7 @@
   <meta name="robots" content="index,follow">
   <title>SQL Lab — Practice SQL Online for Free | Query School</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="lab-upgrade.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="./" aria-label="Query School home"><img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo"><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
-    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="lessons.html">Lessons</a><a href="learning-path.html">Learning path</a><a href="lab.html" aria-current="page">SQL Lab</a><a href="about.html">About</a><a class="nav-cta" href="#workspace">Practice SQL <span aria-hidden="true">↗</span></a></nav>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="lessons.html">Lessons</a><a href="learning-path.html">Learning path</a><a href="lab.html" aria-current="page">SQL Lab</a><a href="tools.html">Tools</a><a href="about.html">About</a><a class="nav-cta" href="#workspace">Practice SQL <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main id="main" class="lab-page section-wrap">
     <section class="lab-heading">
@@ -28,13 +28,13 @@
 
     <section class="lab-workspace" id="workspace" aria-label="SQL editor and results">
       <div class="lab-toolbar"><div class="lab-file"><span class="lab-file-dot"></span><span>playground.sql</span><span class="lab-dialect">SQLITE ENGINE</span></div>
-        <div class="lab-actions"><button class="lab-button lab-reset" id="resetDatabase" type="button">↺ Reset database</button><button class="lab-button lab-run" id="runQuery" type="button" disabled>Run query <kbd>Ctrl ↵</kbd></button></div>
+        <div class="lab-actions"><button class="lab-button" id="importCsvButton" type="button">Import CSV</button><input id="importCsvFile" type="file" accept=".csv,text/csv" hidden><button class="lab-button" id="exportDatabase" type="button">Export database</button><button class="lab-button lab-reset" id="resetDatabase" type="button">↺ Reset database</button><button class="lab-button lab-run" id="runQuery" type="button" disabled>Run query <kbd>Ctrl ↵</kbd></button></div>
       </div>
       <div class="lab-editor-tools"><div class="editor-tab-row" id="editorTabs"><button type="button" class="editor-tab active" data-tab="0">query-1.sql</button><button type="button" class="editor-tab-add" id="addQueryTab" aria-label="New query tab">＋</button></div><div class="editor-tool-actions"><button class="lab-button" id="formatQuery" type="button">Format SQL</button><button class="lab-button" id="saveSnippet" type="button">Save snippet</button><button class="lab-button" id="downloadCsv" type="button" disabled>Export CSV</button></div></div><div class="lab-editor-area"><div class="lab-gutter" id="lineNumbers" aria-hidden="true">1</div><label class="sr-only" for="sqlEditor">Write your SQL query</label><textarea id="sqlEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editorHint">SELECT name, city, score
 FROM students
 WHERE score >= 85
 ORDER BY score DESC;</textarea></div>
-      <div class="lab-editor-footer"><span id="engineStatus" role="status">Loading the SQL engine…</span><span id="editorHint">Tip: Press Ctrl + Enter to run. Tab inserts spaces.</span></div>
+      <div class="lab-editor-footer"><span id="engineStatus" role="status">Loading the SQL engine…</span><span id="editorHint">Tip: Ctrl + Enter runs selected SQL or the full editor. Drafts save locally.</span></div>
       <div class="lab-result-head"><div><span class="result-eyebrow">OUTPUT</span><h2>Query results</h2></div><span class="lab-result-meta" id="resultMeta">Waiting for your query</span></div>
       <div class="lab-results" id="queryResults" aria-live="polite"><div class="lab-placeholder"><span>⌁</span><strong>Your results will appear here</strong><p>Run a query or choose an example below.</p></div></div>
     </section>
