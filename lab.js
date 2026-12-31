@@ -159,7 +159,9 @@
     "CREATE TABLE restaurant_menu (id INTEGER PRIMARY KEY, item_name TEXT NOT NULL, category TEXT, price REAL);",
     "INSERT INTO restaurant_menu VALUES (1,'Masala Dosa','Breakfast',95),(2,'Paneer Rice Bowl','Lunch',180),(3,'Lemon Soda','Drinks',55),(4,'Veg Thali','Lunch',220),(5,'Filter Coffee','Drinks',45);",
     "CREATE TABLE restaurant_orders (id INTEGER PRIMARY KEY, table_number INTEGER, item_id INTEGER, quantity INTEGER, ordered_at TEXT, status TEXT, FOREIGN KEY(item_id) REFERENCES restaurant_menu(id));",
-    "INSERT INTO restaurant_orders VALUES (1,3,1,2,'2026-03-01 09:10','served'),(2,5,2,1,'2026-03-01 13:15','served'),(3,2,4,2,'2026-03-01 13:25','preparing'),(4,1,3,3,'2026-03-01 14:05','served'),(5,4,5,2,'2026-03-01 16:30','served');"
+    "INSERT INTO restaurant_orders VALUES (1,3,1,2,'2026-03-01 09:10','served'),(2,5,2,1,'2026-03-01 13:15','served'),(3,2,4,2,'2026-03-01 13:25','preparing'),(4,1,3,3,'2026-03-01 14:05','served'),(5,4,5,2,'2026-03-01 16:30','served');",
+    "CREATE TABLE movies (id INTEGER PRIMARY KEY, title TEXT NOT NULL, director TEXT NOT NULL, year INTEGER NOT NULL, length_minutes INTEGER NOT NULL);",
+    "INSERT INTO movies VALUES (1,'Toy Story','John Lasseter',1995,81),(2,'A Bug''s Life','John Lasseter',1998,95),(3,'Toy Story 2','John Lasseter',1999,93),(4,'Monsters, Inc.','Pete Docter',2001,92),(5,'Finding Nemo','Andrew Stanton',2003,107),(6,'The Incredibles','Brad Bird',2004,116),(7,'Cars','John Lasseter',2006,117),(8,'Ratatouille','Brad Bird',2007,115),(9,'WALL-E','Andrew Stanton',2008,104),(10,'Up','Pete Docter',2009,101),(11,'Toy Story 3','Lee Unkrich',2010,103),(12,'Cars 2','John Lasseter',2011,120),(13,'Brave','Brenda Chapman',2012,102),(14,'Monsters University','Dan Scanlon',2013,110);"
   ];
 
   const challenges = [
