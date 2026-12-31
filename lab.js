@@ -52,7 +52,7 @@
     const host = $("#queryHistory");
     if (!host) return;
     host.replaceChildren();
-    if (!queryHistory.length) { const note=document.createElement("p");note.className="schema-note";note.textContent="Queries you run will appear here.";host.append(note);return; }
+    if (!queryHistory.length) { const note=document.createElement("p");note.className="schema-note";note.textContent="Your queries will appear here. The database is listening. Probably.";host.append(note);return; }
     queryHistory.slice(0, 10).forEach((item, index) => {
       const row=document.createElement("div");row.className="saved-query";
       const code=document.createElement("code");code.textContent=item.query;code.title=item.query;
@@ -64,7 +64,7 @@
     const host = $("#savedSnippets");
     if (!host) return;
     host.replaceChildren();
-    if (!savedSnippets.length) { const note=document.createElement("p");note.className="schema-note";note.textContent="Save a query to keep it here.";host.append(note);return; }
+    if (!savedSnippets.length) { const note=document.createElement("p");note.className="schema-note";note.textContent="Save a query to keep it here. Future-you may be grateful.";host.append(note);return; }
     savedSnippets.forEach((item, index) => {
       const row=document.createElement("div");row.className="saved-query";
       const code=document.createElement("code");code.textContent=item.name;code.title=item.query;
@@ -195,7 +195,7 @@
     if(rows.length>500){const note=document.createElement("p");note.className="result-limit-note";note.textContent="Showing first 500 rows for readability.";results.append(note);}
   }
   function execute(query) {
-    const statement = query.trim(); if(!statement) throw new Error("Write a SQL statement first.");
+    const statement = query.trim(); if(!statement) throw new Error("Write a SQL statement first. The database cannot read minds. Yet.");
     return db.exec(statement);
   }
   function runQuery() {
@@ -213,7 +213,7 @@
       rememberQuery(sqlToRun.trim());
       $("#downloadCsv").disabled=!output.length;
       clearResults();
-      if(!output.length){const msg=document.createElement("div");msg.className="lab-success";msg.textContent="✓ Query executed successfully. No rows were returned.";results.append(msg);meta.textContent="Statement completed";}
+      if(!output.length){const msg=document.createElement("div");msg.className="lab-success";msg.textContent="✓ Query executed successfully. No rows returned. The database found absolutely nothing. A dramatic silence.";results.append(msg);meta.textContent="Statement completed";}
       else {let count=0;output.forEach(item=>{renderTable(item.columns,item.values);count+=item.values.length;});meta.textContent=count+(count===1?" row returned":" rows returned")+" · "+elapsed+" ms";}
       setStatus("SQLite ready · query completed","success");
     } catch(error){showMessage("SQL error",error.message||"Check your query and try again.","lab-error");meta.textContent="Query needs attention";setStatus("Query error · edit and try again","error");}
@@ -290,7 +290,7 @@
     if(!db)return;
     try{const actual=execute(editor.value);const expected=execute(challenges[Number(challengeSelect.value)].answer);
       if(sameResult(actual,expected)){const solved=Number(challengeSelect.value);if(!solvedChallenges.includes(solved)){solvedChallenges.push(solved);storage.write("querySchoolSolvedChallenges",solvedChallenges);}updateChallengeProgress();$("#challengeFeedback").textContent="✓ Correct! Your query returns the expected columns and values.";$("#challengeFeedback").dataset.state="success";}
-      else{$("#challengeFeedback").textContent="Not quite yet. Compare your columns, rows, filters, and sort order with the task, then try again." ;$("#challengeFeedback").dataset.state="error";}
+      else{$("#challengeFeedback").textContent="Not quite yet. Compare your columns, rows, filters, and sort order with the task. SQL is precise; vibes are not a data type." ;$("#challengeFeedback").dataset.state="error";}
     }catch(error){$("#challengeFeedback").textContent="SQL error: "+error.message;$("#challengeFeedback").dataset.state="error";}
   });
   runButton.addEventListener("click",runQuery);
