@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#EAF2F8"><meta name="description" content="A playful introduction to SQL and relational databases."><title>Introduction to SQL — Query School</title><link rel="icon" href="public/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.webmanifest"></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="./" aria-label="Query School home"><img src="public/favicon.svg" width="42" height="42" alt="" class="brand-logo"><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button><nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="lessons.html">Lessons</a><a href="learning-path.html">Learning path</a><a href="lab.html">SQL Lab</a><a href="tools.html">Tools</a><a href="about.html">About</a><a class="nav-cta" href="lab.html#workspace">Open workspace ↗</a></nav></div></header>
+<main id="main" class="section-wrap" style="max-width:850px;padding-top:48px;padding-bottom:56px;line-height:1.7">
+<div class="eyebrow">SQL FUNDAMENTALS · INTRODUCTION</div>
+<h1>Introduction to SQL</h1>
+<p>Welcome to Query School, where we teach databases to answer questions without replying, “It depends.”</p>
+<h2>What is SQL?</h2>
+<p>SQL stands for Structured Query Language. It is a language used to retrieve, organize, modify, and manage data stored in relational databases.</p>
+<p>Think of SQL as a very efficient librarian. Ask the right question, and you'll get exactly the information you need. Ask the wrong question, and you'll probably get 10,000 rows.</p>
+<h2>Meet the relational database</h2>
+<p>A relational database stores information in tables. Each table contains columns and rows. Columns describe attributes; rows represent individual records.</p>
+<p>Imagine a database of students:</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><caption>Students</caption><thead><tr><th>ID</th><th>Name</th><th>Subject</th><th>Marks</th></tr></thead><tbody><tr><td>1</td><td>Alex</td><td>SQL</td><td>95</td></tr><tr><td>2</td><td>Maya</td><td>Python</td><td>88</td></tr><tr><td>3</td><td>Sam</td><td>SQL</td><td>76</td></tr><tr><td>4</td><td>Nina</td><td>SQL</td><td>92</td></tr></tbody></table></div>
+<p>Want to find everyone studying SQL?</p>
+<pre style="padding:16px;background:#eaf2f8;color:#16324a;border-radius:10px;overflow:auto"><code>SELECT *
+FROM students
+WHERE subject = 'SQL';</code></pre>
+<p>Congratulations. You have successfully interrogated a table, and nobody needed a lawyer.</p>
+<h2>Why learn SQL?</h2>
+<p>SQL helps you answer questions, spot patterns, and update records. Instead of scrolling through thousands of rows, you can ask the database directly. It won't complain about being interrupted.</p>
+<h2>One language, several databases</h2>
+<p>SQLite, PostgreSQL, MySQL, Oracle Database and Microsoft SQL Server all support SQL, but their dialects and features differ. Query School's browser lab uses SQLite.</p>
+<h2>Try it yourself</h2>
+<p>Open the SQL Lab to explore the sample tables and experiment with queries. Start small, inspect the results, and remember: a missing semicolon is not a personal failure.</p>
+<p><a class="button button-primary" href="lab.html#workspace">Open SQL Lab →</a></p>
+</main><footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A free SQL workspace.</p><a href="./" class="back-top">Home ↑</a></div></footer><script src="nav.js" defer></script></body></html>
