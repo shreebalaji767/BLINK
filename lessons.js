@@ -76,6 +76,89 @@ window.SQL_LESSONS = [
     }
   },
   {
+    "id": "where-constraints-pt-1",
+    "title": "WHERE Did That Row Go? Filtering Without Losing Your Mind",
+    "summary": "Use WHERE, comparison operators, BETWEEN, IN, AND, and OR to stop your database from dumping every record on your desk.",
+    "category": "SQL Fundamentals",
+    "level": "BEGINNER",
+    "duration": "25 min",
+    "icon": "WHERE",
+    "tags": [
+      "WHERE",
+      "AND",
+      "OR",
+      "BETWEEN",
+      "NOT BETWEEN",
+      "IN",
+      "NOT IN",
+      "comparison operators",
+      "LIMIT",
+      "filtering",
+      "movies"
+    ],
+    "outcomes": [
+      "Filter rows with a WHERE clause.",
+      "Compare values using =, !=, <, <=, >, and >=.",
+      "Use BETWEEN and NOT BETWEEN for inclusive ranges.",
+      "Filter against a list with IN and NOT IN.",
+      "Combine conditions with AND and OR.",
+      "Use ORDER BY and LIMIT to find a small, ordered result."
+    ],
+    "sections": [
+      {
+        "heading": "The database has 14 rows. You only need one.",
+        "body": "SELECT * FROM movies; is useful when you are exploring. It is less useful when someone asks for one specific movie and you print the entire archive. WHERE filters rows before they reach your results. The database checks the condition for each row; only rows that satisfy it are returned. Think of WHERE as the very tired clerk guarding the output window.",
+        "code": "SELECT title, year\nFROM movies\nWHERE id = 6;"
+      },
+      {
+        "heading": "The shape of a filtered query",
+        "body": "Put WHERE after FROM and before clauses such as ORDER BY or LIMIT. The condition is an expression that evaluates to true or false for each row. In this example, only the movie whose id equals 6 is returned. The semicolon ends the statement; it does not end the clerk's shift.",
+        "code": "SELECT column_name, another_column\nFROM table_name\nWHERE condition;"
+      },
+      {
+        "heading": "Comparison operators: SQL's tiny rulebook",
+        "body": "Use = for equal, != for not equal, < for less than, <= for less than or equal, > for greater than, and >= for greater than or equal. These work with numeric values such as year and length_minutes. Text comparisons are possible too; put text values inside single quotes. SQL keywords are commonly capitalized for readability, but SQL does not require it.",
+        "code": "-- Released after 2005\nSELECT title, year\nFROM movies\nWHERE year > 2005;\n\n-- Runtime of 100 minutes or less\nSELECT title, length_minutes\nFROM movies\nWHERE length_minutes <= 100;\n\n-- Every movie except the one with id 6\nSELECT title\nFROM movies\nWHERE id != 6;"
+      },
+      {
+        "heading": "BETWEEN includes both ends",
+        "body": "BETWEEN checks whether a value falls inside a range, including the lower and upper boundaries. NOT BETWEEN selects values outside that same inclusive range. For years 2000 through 2010, a movie from 2000 and a movie from 2010 both qualify. The boundary years are invited. No velvet rope drama.",
+        "code": "-- Inclusive range: 2000 through 2010\nSELECT title, year\nFROM movies\nWHERE year BETWEEN 2000 AND 2010;\n\n-- Outside that inclusive range\nSELECT title, year\nFROM movies\nWHERE year NOT BETWEEN 2000 AND 2010;"
+      },
+      {
+        "heading": "IN and NOT IN: choose from a guest list",
+        "body": "IN checks whether a value matches any item in a list. NOT IN excludes the listed values. This is tidier than writing a long chain of OR conditions. Use commas between values and parentheses around the list. The database's guest list is more organized than the office holiday party.",
+        "code": "SELECT title, year\nFROM movies\nWHERE year IN (1995, 2001, 2004);\n\nSELECT title, year\nFROM movies\nWHERE year NOT IN (1995, 2001, 2004);"
+      },
+      {
+        "heading": "AND and OR: more than one rule",
+        "body": "AND requires every joined condition to be true. OR requires at least one condition to be true. Use parentheses when combining them so the intended logic is obvious. For example, this query finds movies released from 2000 through 2010 that are also longer than 100 minutes. A row must pass both tests.",
+        "code": "SELECT title, year, length_minutes\nFROM movies\nWHERE year BETWEEN 2000 AND 2010\n  AND length_minutes > 100;\n\nSELECT title, year\nFROM movies\nWHERE year < 2000 OR year > 2010;"
+      },
+      {
+        "heading": "Find the first five John Lasseter films",
+        "body": "The lesson's movie table contains Pixar films and their directors. To find the first five films directed by John Lasseter, filter by director, sort by release year from oldest to newest, then limit the output to five rows. ORDER BY controls the order; LIMIT controls how many rows are returned. Without ORDER BY, 'first' is not a reliable promise.",
+        "code": "SELECT title, year\nFROM movies\nWHERE director = 'John Lasseter'\nORDER BY year ASC\nLIMIT 5;"
+      },
+      {
+        "heading": "Four tasks. The database is watching.",
+        "body": "Try these in the SQL Lab using its movies table. Task 1: Find the movie with id 6. Task 2: Find movies released from 2000 through 2010, inclusive. Task 3: Find movies outside that year range. Task 4: Find the first five John Lasseter films and their release years. Write each query before revealing the answer key. The database cannot stop you from peeking, but it will remember.",
+        "code": "-- Task 1\nSELECT * FROM movies WHERE id = 6;\n\n-- Task 2\nSELECT title, year FROM movies WHERE year BETWEEN 2000 AND 2010;\n\n-- Task 3\nSELECT title, year FROM movies WHERE year NOT BETWEEN 2000 AND 2010;\n\n-- Task 4\nSELECT title, year FROM movies\nWHERE director = 'John Lasseter'\nORDER BY year ASC\nLIMIT 5;"
+      },
+      {
+        "heading": "Answer key and common mistakes",
+        "body": "Task 1 returns The Incredibles. Task 2 includes both 2000 and 2010 if those years exist in the table. Task 3 excludes that entire range, including the endpoints. Task 4 returns John Lasseter's five films in release-year order. Common mistakes: forgetting quotes around text, using BETWEEN without AND, placing WHERE after ORDER BY, and assuming BETWEEN excludes its endpoints. It does not.",
+        "code": "-- Remember: BETWEEN is inclusive\nWHERE year BETWEEN 2000 AND 2010\n\n-- Text values need quotes\nWHERE director = 'John Lasseter'\n\n-- Clause order matters\nWHERE director = 'John Lasseter'\nORDER BY year ASC\nLIMIT 5;"
+      }
+    ],
+    "challenge": {
+      "question": "Find the titles and release years of movies released from 2000 through 2010 inclusive that run for more than 100 minutes. Sort the newest movie first.",
+      "code": "SELECT title, year, length_minutes\nFROM movies;",
+      "answer": "SELECT title, year, length_minutes\nFROM movies\nWHERE year BETWEEN 2000 AND 2010\n  AND length_minutes > 100\nORDER BY year DESC;",
+      "explanation": "BETWEEN includes both endpoint years. AND requires the runtime condition to be true as well. ORDER BY year DESC puts the newest matching movie first."
+    }
+  },
+  {
     id: "select-queries-101",
     title: "SELECT Queries 101: Ask the Database Nicely",
     summary: "Learn to retrieve specific columns or entire rows with SELECT, using a movie database and a suspicious amount of cinematic paperwork.",
