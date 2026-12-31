@@ -24,8 +24,10 @@ assert.ok(nav.includes("menuToggle")&&nav.includes("primaryNav")&&nav.includes("
 assert.match(lessonsPage,/No lessons published yet/);assert.match(pathPage,/added manually/);
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
-assert.ok(Array.isArray(lessons)&&lessons.length===2,"the two manually authored SQL lessons should be published");
-assert.deepEqual(Array.from(lessons,lesson=>lesson.id),["introduction-to-sql","select-queries-101"]);
+assert.ok(Array.isArray(lessons)&&lessons.length===3,"the three manually authored SQL lessons should be published");
+assert.deepEqual(Array.from(lessons,lesson=>lesson.id),["introduction-to-sql","where-constraints-pt-1","select-queries-101"]);
+assert.match(librarySource,/BETWEEN 2000 AND 2010/);
+assert.match(librarySource,/John Lasseter/);
 assert.match(librarySource,/SELECT title, director/);
 assert.match(librarySource,/Budget Dragon/);
 assert.ok(labApp.includes("CREATE TABLE movies"),"movies practice table should be available in SQL Lab");
