@@ -25,7 +25,7 @@ assert.match(lessonsPage,/No lessons published yet/);assert.match(pathPage,/adde
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
 assert.ok(Array.isArray(lessons)&&lessons.length===3,"the three manually authored SQL lessons should be published");
-assert.deepEqual(Array.from(lessons,lesson=>lesson.id),["introduction-to-sql","where-constraints-pt-1","select-queries-101"]);
+assert.deepEqual(Array.from(lessons,lesson=>lesson.id),["introduction-to-sql","select-queries-101","where-constraints-pt-1"]);
 assert.match(librarySource,/BETWEEN 2000 AND 2010/);
 assert.match(librarySource,/John Lasseter/);
 assert.match(librarySource,/SELECT title, director/);
