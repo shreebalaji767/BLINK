@@ -20,9 +20,9 @@
   </div></header>
   <main id="main" class="lab-page section-wrap">
     <section class="lab-heading">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> FREE IN-BROWSER SQL PLAYGROUND</div>
-      <h1>Learn SQL by<br><em>doing the work.</em></h1>
-      <p>Write real queries, explore sample databases, inspect tables, and look up SQL syntax. No account, setup, or payment required.</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> THE DATABASE PLAYGROUND · CHAOS CONTROLLED</div>
+      <h1>Learn SQL by<br><em>doing the work. Not guessing.</em></h1>
+      <p>Write real queries, explore sample databases, inspect tables, and look up SQL syntax. The examples may involve suspiciously ambitious businesses; the SQL is real. No account, setup, or payment required.</p>
       <div class="lab-trust"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Runs in your browser</span><span>✓ 17 sample tables</span></div>
     </section>
 
@@ -36,11 +36,11 @@ WHERE score >= 85
 ORDER BY score DESC;</textarea></div>
       <div class="lab-editor-footer"><span id="engineStatus" role="status">Loading the SQL engine…</span><span id="editorHint">Tip: Ctrl + Enter runs selected SQL or the full editor. Drafts save locally.</span></div>
       <div class="lab-result-head"><div><span class="result-eyebrow">OUTPUT</span><h2>Query results</h2></div><span class="lab-result-meta" id="resultMeta">Waiting for your query</span></div>
-      <div class="lab-results" id="queryResults" aria-live="polite"><div class="lab-placeholder"><span>⌁</span><strong>Your results will appear here</strong><p>Run a query or choose an example below.</p></div></div>
+      <div class="lab-results" id="queryResults" aria-live="polite"><div class="lab-placeholder"><span>⌁</span><strong>Your results will appear here. The database is warming up.</strong><p>Run a query or choose an example below. Please give the database a question, not a vague motivational speech.</p></div></div>
     </section>
 
     <section class="lab-side-grid">
-      <div class="lab-panel"><div class="lab-panel-head"><div><div class="eyebrow">START EXPLORING</div><h2>Example queries</h2></div></div>
+      <div class="lab-panel"><div class="lab-panel-head"><div><div class="eyebrow">START EXPLORING</div><h2>Example queries (your first ten tiny investigations)</h2></div></div>
         <div class="example-list">
           <button type="button" class="example-query" data-query="SELECT * FROM students;"><span><strong>Show all students</strong><small>SELECT · every row</small></span><b>↗</b></button>
           <button type="button" class="example-query" data-query="SELECT name, score FROM students WHERE score >= 85 ORDER BY score DESC;"><span><strong>Filter high scores</strong><small>WHERE · ORDER BY</small></span><b>↗</b></button>
@@ -71,7 +71,7 @@ ORDER BY score DESC;</textarea></div>
     </section>
 
     <section class="lab-panel challenge-panel" id="challenges">
-      <div class="lab-panel-head"><div><div class="eyebrow">LEARN BY SOLVING</div><h2>Guided SQL challenges</h2><p class="lab-section-copy">Choose a task, write your own query in the editor, then check whether its result matches the expected answer.</p></div><span class="schema-badge" id="challengeProgress">0 / 12 SOLVED</span></div>
+      <div class="lab-panel-head"><div><div class="eyebrow">LEARN BY SOLVING</div><h2>SQL challenges (prove you can boss a table around)</h2><p class="lab-section-copy">Choose a task, write your own query in the editor, then check whether its result matches the expected answer.</p></div><span class="schema-badge" id="challengeProgress">0 / 12 SOLVED</span></div>
       <div class="challenge-layout">
         <div class="challenge-picker"><label for="challengeSelect">Choose a challenge</label><select id="challengeSelect"><option value="0">1 · Find students in Delhi</option></select><div class="challenge-level" id="challengeLevel">BEGINNER · SELECT & WHERE</div><h3 id="challengeTitle">Find students in Delhi</h3><p id="challengePrompt">Return the names and scores of students who live in Delhi. Sort by score from highest to lowest.</p><div class="challenge-actions"><button class="lab-button" id="showHint" type="button">Show hint</button><button class="lab-button lab-run" id="loadChallenge" type="button">Load starter query</button></div><p class="challenge-hint" id="challengeHint" hidden></p><button class="check-answer" id="checkAnswer" type="button" disabled>Check my answer</button><p class="challenge-feedback" id="challengeFeedback" role="status">Run the SQL engine first, then try a challenge.</p></div>
         <div class="challenge-guide"><span class="result-eyebrow">HOW IT WORKS</span><ol><li>Pick a challenge and read the task.</li><li>Write a query in the editor above.</li><li>Run it to inspect your results.</li><li>Choose “Check my answer” to compare your result with the expected output.</li></ol><p>There can be more than one valid SQL query for a task. The checker compares the returned columns and values, not the exact text of your SQL.</p></div>
@@ -79,7 +79,7 @@ ORDER BY score DESC;</textarea></div>
     </section>
 
     <section class="lab-panel syntax-panel" id="reference">
-      <div class="lab-panel-head"><div><div class="eyebrow">QUICK REFERENCE</div><h2>SQL syntax library</h2><p class="lab-section-copy">Common statements and functions you can practise in this lab.</p></div></div>
+      <div class="lab-panel-head"><div><div class="eyebrow">QUICK REFERENCE</div><h2>SQL syntax library</h2><p class="lab-section-copy">Common statements and functions you can practise in this lab. Think of this as your SQL emergency reference card.</p></div></div>
       <div class="syntax-grid">
         <article><h3>Querying & filtering</h3><code>SELECT · DISTINCT · WHERE</code><code>AND · OR · NOT · IN</code><code>BETWEEN · LIKE · IS NULL</code><code>ORDER BY · LIMIT · OFFSET</code></article>
         <article><h3>Grouping & joins</h3><code>COUNT · SUM · AVG · MIN · MAX</code><code>GROUP BY · HAVING</code><code>INNER · LEFT · CROSS JOIN</code><code>UNION · INTERSECT · EXCEPT</code></article>
@@ -91,7 +91,7 @@ ORDER BY score DESC;</textarea></div>
     </section>
 
     <section class="lab-panel dialect-panel" id="dialects">
-      <div class="lab-panel-head"><div><div class="eyebrow">DIALECT GUIDE</div><h2>SQLite, MySQL, PostgreSQL & SQL Server</h2><p class="lab-section-copy">SQL concepts transfer between databases, but some functions and syntax are different.</p></div></div>
+      <div class="lab-panel-head"><div><div class="eyebrow">DIALECT GUIDE</div><h2>SQLite, MySQL, PostgreSQL & SQL Server</h2><p class="lab-section-copy">SQL concepts transfer between databases, but functions and syntax can differ. Same family, different arguments at dinner.</p></div></div>
       <div class="dialect-notice"><strong>Execution note:</strong> This free playground runs SQLite in your browser. MySQL, PostgreSQL, and SQL Server examples below are learning references only; switch to the matching database engine to execute vendor-specific syntax.</div>
       <div class="dialect-table-wrap"><table class="dialect-table"><thead><tr><th>Task</th><th>SQLite</th><th>MySQL</th><th>PostgreSQL</th><th>SQL Server</th></tr></thead><tbody>
         <tr><th>Limit rows</th><td><code>LIMIT 5</code></td><td><code>LIMIT 5</code></td><td><code>LIMIT 5</code></td><td><code>TOP 5</code></td></tr>
@@ -103,7 +103,7 @@ ORDER BY score DESC;</textarea></div>
       <p class="dialect-foot">This is a quick comparison, not a complete compatibility matrix. Versions and settings can affect supported syntax.</p>
     </section>
 
-    <section class="lab-panel utility-panel" id="queryTools"><div class="lab-panel-head"><div><div class="eyebrow">YOUR LOCAL WORKSPACE</div><h2>Query history & saved snippets</h2><p class="lab-section-copy">Recent queries and snippets are stored only in this browser.</p></div><button class="lab-button" id="clearHistory" type="button">Clear history</button></div><div class="workspace-lists"><div><h3>Recent queries</h3><div id="queryHistory" class="saved-list"><p class="schema-note">Queries you run will appear here.</p></div></div><div><h3>Saved snippets</h3><div id="savedSnippets" class="saved-list"><p class="schema-note">Save a query to keep it here.</p></div></div></div></section>
+    <section class="lab-panel utility-panel" id="queryTools"><div class="lab-panel-head"><div><div class="eyebrow">YOUR LOCAL WORKSPACE</div><h2>Query history & saved snippets</h2><p class="lab-section-copy">Recent queries and snippets are stored only in this browser. Your query history is private; your questionable aliases are your own business.</p></div><button class="lab-button" id="clearHistory" type="button">Clear history</button></div><div class="workspace-lists"><div><h3>Recent queries</h3><div id="queryHistory" class="saved-list"><p class="schema-note">Queries you run will appear here.</p></div></div><div><h3>Saved snippets</h3><div id="savedSnippets" class="saved-list"><p class="schema-note">Save a query to keep it here.</p></div></div></div></section>
     <section class="lab-footnote"><span>GOOD TO KNOW</span><p>SQL.js runs SQLite locally in your browser. Your queries and practice data are not uploaded. The engine is downloaded from a public CDN, so an internet connection is needed to start the lab. Refreshing the page restores the sample database; saved snippets and recent query history stay on this device.</p><a href="about.html">About Query School →</a></section>
   </main>
   <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="./"><img src="public/favicon.svg" width="34" height="34" alt=""><span class="brand-copy"><strong>query<span>school</span></strong><small>SQL, MADE CLEAR.</small></span></a><p>A simple place to learn SQL, one query at a time.</p><a href="./" class="back-top">Home ↑</a></div><div class="footer-bottom section-wrap"><span>© <span id="year"></span> QUERY SCHOOL</span><span>STATIC · SELF-PACED · ALWAYS LEARNING</span></div></footer>
