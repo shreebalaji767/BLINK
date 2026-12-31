@@ -24,9 +24,10 @@ assert.ok(nav.includes("menuToggle")&&nav.includes("primaryNav")&&nav.includes("
 assert.match(lessonsPage,/No lessons published yet/);assert.match(pathPage,/added manually/);
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
-assert.ok(Array.isArray(lessons)&&lessons.length===1,"one manually authored SELECT lesson should be published");
-assert.equal(lessons[0].id,"select-queries-101");
+assert.ok(Array.isArray(lessons)&&lessons.length===2,"the two manually authored SQL lessons should be published");
+assert.deepEqual(Array.from(lessons,lesson=>lesson.id),["introduction-to-sql","select-queries-101"]);
 assert.match(librarySource,/SELECT title, director/);
+assert.match(librarySource,/Budget Dragon/);
 assert.ok(labApp.includes("CREATE TABLE movies"),"movies practice table should be available in SQL Lab");
 for(const feature of ["renderFilters","renderLessons","openLesson","data-complete-lesson","data-copy-code","data-reveal-answer"])assert.ok(app.includes(feature));
 assert.ok(app.includes("localStorage")&&app.includes("querySchoolCompletedLessons"));
