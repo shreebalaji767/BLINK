@@ -286,5 +286,80 @@ window.SQL_LESSONS = [
       "answer": "SELECT title, director\nFROM movies\nWHERE title LIKE '%Toy%'\nORDER BY title ASC;",
       "explanation": "LIKE performs a pattern match. The % wildcards allow any characters before and after Toy, and SQLite's default LIKE behavior is case-insensitive for ASCII letters. ORDER BY sorts the matching titles alphabetically."
     }
+  },
+  {
+    "id": "filtering-sorting-results",
+    "title": "Lesson 4: Filtering and Sorting Results — DISTINCTly Better Answers",
+    "summary": "Remove duplicate results, sort rows into a sensible order, and limit the output before your database files a noise complaint.",
+    "category": "SQL Fundamentals",
+    "level": "BEGINNER",
+    "duration": "20 min",
+    "icon": "ORDER BY",
+    "tags": [
+      "DISTINCT",
+      "ORDER BY",
+      "ASC",
+      "DESC",
+      "LIMIT",
+      "OFFSET",
+      "sorting",
+      "pagination",
+      "movies"
+    ],
+    "outcomes": [
+      "Remove duplicate result rows with SELECT DISTINCT.",
+      "Sort query results in ascending or descending order with ORDER BY.",
+      "Limit the number of returned rows with LIMIT.",
+      "Skip rows with OFFSET to retrieve a later page of results.",
+      "Combine DISTINCT, ORDER BY, LIMIT, and OFFSET in a single query."
+    ],
+    "sections": [
+      {
+        "heading": "Duplicate results: the database has déjà vu",
+        "body": "A table can contain many movies released in the same year or directed by the same person. A query that selects one column may therefore repeat values. SELECT DISTINCT removes duplicate result rows, leaving each unique combination of selected values once. It does not delete or change anything in the original table. The database is tidying the report, not shredding the archives.",
+        "code": "-- Every director, listed once\nSELECT DISTINCT director\nFROM movies;"
+      },
+      {
+        "heading": "DISTINCT applies to the selected combination",
+        "body": "If you select one column, DISTINCT returns unique values from that column. If you select multiple columns, it removes duplicate combinations of those selected values. For example, DISTINCT director, year means unique director-and-year pairs, not unique directors alone. Be precise about what you want to deduplicate. SQL cannot read the meeting notes in your head.",
+        "code": "-- Unique release years\nSELECT DISTINCT year\nFROM movies;\n\n-- Unique director and year combinations\nSELECT DISTINCT director, year\nFROM movies;"
+      },
+      {
+        "heading": "ORDER BY: put the results in a proper line",
+        "body": "SQL does not promise that rows will appear in a useful order unless you ask. ORDER BY sorts the returned rows by one or more columns. ASC means ascending and is the default: numbers go low to high and text generally goes alphabetically according to the database's collation. DESC means descending. If you need predictable ordering when values tie, add another sort column as a tie-breaker.",
+        "code": "-- Alphabetical order\nSELECT title, director\nFROM movies\nORDER BY title ASC;\n\n-- Newest release first\nSELECT title, year\nFROM movies\nORDER BY year DESC, title ASC;"
+      },
+      {
+        "heading": "LIMIT: please stop after this many rows",
+        "body": "LIMIT restricts how many rows a query returns. Combine it with ORDER BY when you mean the first or top rows according to a particular order. Without ORDER BY, LIMIT returns some subset, but you should not treat that subset as a reliable 'top' or 'first' list. The database is not choosing winners by vibes.",
+        "code": "-- Five titles, alphabetically\nSELECT title\nFROM movies\nORDER BY title ASC\nLIMIT 5;"
+      },
+      {
+        "heading": "OFFSET: skip ahead without losing your place",
+        "body": "OFFSET tells the database how many rows to skip before returning the limited result. LIMIT 5 OFFSET 5 means skip the first five sorted rows, then return the next five. This is a simple form of pagination, like the numbered pages on a website. Always use a stable ORDER BY for predictable pages; otherwise rows can shuffle between visits.",
+        "code": "-- The next five titles alphabetically\nSELECT title\nFROM movies\nORDER BY title ASC\nLIMIT 5 OFFSET 5;"
+      },
+      {
+        "heading": "Put the clauses in the right order",
+        "body": "A typical query in this lesson follows SELECT, FROM, optional WHERE, ORDER BY, then LIMIT and OFFSET. DISTINCT belongs immediately after SELECT. SQL has a required syntax order even when your brain would prefer to improvise. The semicolon ends the statement; it does not grant permission to rearrange the clauses.",
+        "code": "SELECT DISTINCT director\nFROM movies\nWHERE year >= 2000\nORDER BY director ASC\nLIMIT 5 OFFSET 0;"
+      },
+      {
+        "heading": "Four tasks: organize the movie archive",
+        "body": "Use the movies table in SQL Lab. Task 1: List every director alphabetically, without duplicates. Task 2: Show the four most recently released movies, newest first. Task 3: Show the first five movie titles alphabetically. Task 4: Show the next five movie titles alphabetically. Try each query before opening the answer key. The archive has been alphabetized. It would like a moment.",
+        "code": "-- Task 1\nSELECT DISTINCT director\nFROM movies\nORDER BY director ASC;\n\n-- Task 2\nSELECT title, year\nFROM movies\nORDER BY year DESC\nLIMIT 4;\n\n-- Task 3\nSELECT title\nFROM movies\nORDER BY title ASC\nLIMIT 5;\n\n-- Task 4\nSELECT title\nFROM movies\nORDER BY title ASC\nLIMIT 5 OFFSET 5;"
+      },
+      {
+        "heading": "Answer key and common mistakes",
+        "body": "Task 1 needs DISTINCT and ORDER BY director ASC. Task 2 sorts by year descending before limiting to four. Task 3 takes the first five alphabetically sorted titles. Task 4 skips those five and returns the next five. Common mistakes: putting DISTINCT after the column name, forgetting ORDER BY before LIMIT, using OFFSET without a stable sort, and assuming LIMIT by itself means newest or best. It means only 'return this many'.",
+        "code": "SELECT DISTINCT director FROM movies ORDER BY director ASC;\n\nSELECT title, year FROM movies ORDER BY year DESC LIMIT 4;\n\nSELECT title FROM movies ORDER BY title ASC LIMIT 5;\n\nSELECT title FROM movies ORDER BY title ASC LIMIT 5 OFFSET 5;"
+      }
+    ],
+    "challenge": {
+      "question": "Return the five most recently released movies, showing title, director, and year. Sort newest first; if two movies share a year, sort their titles alphabetically.",
+      "code": "SELECT title, director, year\nFROM movies;",
+      "answer": "SELECT title, director, year\nFROM movies\nORDER BY year DESC, title ASC\nLIMIT 5;",
+      "explanation": "ORDER BY year DESC puts the newest releases first. title ASC makes the order deterministic when release years tie. LIMIT 5 returns only the first five rows after sorting."
+    }
   }
 ];
