@@ -361,5 +361,86 @@ window.SQL_LESSONS = [
       "answer": "SELECT title, director, year\nFROM movies\nORDER BY year DESC, title ASC\nLIMIT 5;",
       "explanation": "ORDER BY year DESC puts the newest releases first. title ASC makes the order deterministic when release years tie. LIMIT 5 returns only the first five rows after sorting."
     }
+  },
+  {
+    "id": "sql-review-simple-select",
+    "title": "Lesson 5: SQL Review — Simple SELECT Queries (The City Records Audit)",
+    "summary": "Put SELECT, WHERE, ORDER BY, LIMIT, and OFFSET together to answer real questions about North American cities. The clerk has prepared a spreadsheet and demands peace.",
+    "category": "SQL Fundamentals",
+    "level": "BEGINNER",
+    "duration": "25 min",
+    "icon": "REVIEW",
+    "tags": [
+      "SQL review",
+      "SELECT",
+      "WHERE",
+      "ORDER BY",
+      "ASC",
+      "DESC",
+      "LIMIT",
+      "OFFSET",
+      "AND",
+      "OR",
+      "north_american_cities"
+    ],
+    "outcomes": [
+      "Combine SELECT, FROM, WHERE, ORDER BY, LIMIT, and OFFSET in complete queries.",
+      "Filter rows by country and numeric or geographic values.",
+      "Sort latitude and longitude in the correct direction.",
+      "Find the largest cities with descending population order.",
+      "Use LIMIT and OFFSET together to retrieve a specific page of results."
+    ],
+    "sections": [
+      {
+        "heading": "A review is not a new topic. It is the database asking if you were listening.",
+        "body": "This lesson combines the clauses from the previous lessons. You will work with north_american_cities, a table containing city names, countries, populations, latitudes, and longitudes. Latitude tells you how far north or south a place is; longitude tells you how far east or west it is. The dataset is deliberately small enough to inspect without requesting a vacation day.",
+        "code": "SELECT city, country, population\nFROM north_american_cities;"
+      },
+      {
+        "heading": "Meet the city records",
+        "body": "Each row describes one city. Positive latitude values are north of the equator; negative latitude values are south. Positive longitude values are east of the prime meridian; negative longitude values are west. The cities in this North American dataset all have positive latitudes and negative longitudes. Geography: surprisingly useful for SQL.",
+        "code": "SELECT city, latitude, longitude\nFROM north_american_cities;"
+      },
+      {
+        "heading": "Filter by country with WHERE",
+        "body": "WHERE keeps rows that satisfy a condition. Text values need single quotes. To list Canadian cities, filter country = 'Canada'. You can select just the columns requested rather than returning every field. The database appreciates a focused request.",
+        "code": "SELECT city, population\nFROM north_american_cities\nWHERE country = 'Canada';"
+      },
+      {
+        "heading": "Latitude and longitude: sort the right coordinate",
+        "body": "ORDER BY latitude ASC sorts from the smallest latitude to the largest. For cities in the United States, that means south to north. To sort north to south, use DESC. Longitude behaves differently because these western longitudes are negative: a more negative number is farther west. Sorting longitude ASC therefore goes west to east.",
+        "code": "-- North to south\nSELECT city, latitude\nFROM north_american_cities\nWHERE country = 'United States'\nORDER BY latitude DESC;\n\n-- West to east\nSELECT city, longitude\nFROM north_american_cities\nORDER BY longitude ASC;"
+      },
+      {
+        "heading": "Largest cities: sort population from high to low",
+        "body": "To find the largest cities by population, sort population DESC. LIMIT restricts how many rows are returned. For Mexico's two largest cities, filter the country, sort population descending, and keep two rows. Do not sort alphabetically and hope the population figures organize themselves. They will not.",
+        "code": "SELECT city, population\nFROM north_american_cities\nWHERE country = 'Mexico'\nORDER BY population DESC\nLIMIT 2;"
+      },
+      {
+        "heading": "OFFSET: skip the first page",
+        "body": "LIMIT and OFFSET can select a later slice of a sorted result. The third and fourth largest US cities are positions three and four after sorting population from highest to lowest. Skip the first two rows, then return two. Always sort before paginating; otherwise the database may hand you a different page next time.",
+        "code": "SELECT city, population\nFROM north_american_cities\nWHERE country = 'United States'\nORDER BY population DESC\nLIMIT 2 OFFSET 2;"
+      },
+      {
+        "heading": "Five review tasks: the city clerk is waiting",
+        "body": "Use north_american_cities in SQL Lab. Task 1: List all Canadian cities and their populations. Task 2: List US cities ordered by latitude from north to south. Task 3: List all cities west of Chicago, ordered west to east. Task 4: List Mexico's two largest cities by population. Task 5: List the third and fourth largest US cities and their populations. Write each query yourself before checking the answer key. The clerk has already sharpened a pencil.",
+        "code": "-- 1. Canadian cities\nSELECT city, population\nFROM north_american_cities\nWHERE country = 'Canada';\n\n-- 2. United States, north to south\nSELECT city, latitude\nFROM north_american_cities\nWHERE country = 'United States'\nORDER BY latitude DESC;\n\n-- 3. West of Chicago, west to east\nSELECT city, longitude\nFROM north_american_cities\nWHERE longitude < (SELECT longitude FROM north_american_cities WHERE city = 'Chicago')\nORDER BY longitude ASC;\n\n-- 4. Two largest Mexican cities\nSELECT city, population\nFROM north_american_cities\nWHERE country = 'Mexico'\nORDER BY population DESC\nLIMIT 2;\n\n-- 5. Third and fourth largest US cities\nSELECT city, population\nFROM north_american_cities\nWHERE country = 'United States'\nORDER BY population DESC\nLIMIT 2 OFFSET 2;"
+      },
+      {
+        "heading": "Answer key and common mistakes",
+        "body": "Task 1 returns Toronto and Montreal. Task 2 sorts US cities by latitude DESC. Task 3 compares each longitude with Chicago's longitude and sorts ascending; smaller, more-negative values are farther west. Task 4 sorts Mexico's cities by population DESC and limits to two. Task 5 uses the same descending population order, then LIMIT 2 OFFSET 2. Common mistakes: sorting latitude ASC when the task says north to south, sorting western longitudes DESC, forgetting to filter by country, and using OFFSET without ORDER BY.",
+        "code": "-- 1\nSELECT city, population FROM north_american_cities WHERE country = 'Canada';\n\n-- 2\nSELECT city, latitude FROM north_american_cities WHERE country = 'United States' ORDER BY latitude DESC;\n\n-- 3\nSELECT city, longitude FROM north_american_cities WHERE longitude < (SELECT longitude FROM north_american_cities WHERE city = 'Chicago') ORDER BY longitude ASC;\n\n-- 4\nSELECT city, population FROM north_american_cities WHERE country = 'Mexico' ORDER BY population DESC LIMIT 2;\n\n-- 5\nSELECT city, population FROM north_american_cities WHERE country = 'United States' ORDER BY population DESC LIMIT 2 OFFSET 2;"
+      },
+      {
+        "heading": "What comes next: queries across multiple tables",
+        "body": "You have now reviewed selecting columns, filtering rows, sorting results, and limiting output. The next step is combining information stored in different tables with JOIN. That is where relational databases start earning their filing-cabinet salary."
+      }
+    ],
+    "challenge": {
+      "question": "Find the three most populous cities in North America. Return city, country, and population, ordered from largest population to smallest.",
+      "code": "SELECT city, country, population\nFROM north_american_cities;",
+      "answer": "SELECT city, country, population\nFROM north_american_cities\nORDER BY population DESC\nLIMIT 3;",
+      "explanation": "ORDER BY population DESC sorts the largest populations first. LIMIT 3 returns only the first three rows."
+    }
   }
 ];
