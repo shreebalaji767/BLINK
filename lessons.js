@@ -211,5 +211,80 @@ window.SQL_LESSONS = [
         "answer": "SELECT title, year, length_minutes\nFROM movies\nWHERE year BETWEEN 2000 AND 2010\n  AND length_minutes > 100\nORDER BY year DESC;",
         "explanation": "BETWEEN includes both endpoint years. AND requires the runtime condition to be true as well. ORDER BY year DESC puts the newest matching movie first."
       }
+    },
+  {
+    "id": "where-constraints-pt-2",
+    "title": "Lesson 3: Queries with Constraints (Part 2) — LIKE You Mean It",
+    "summary": "Filter text with exact matches, IN lists, LIKE patterns, and wildcards. Find WALL-E without reading the database's mind.",
+    "category": "SQL Fundamentals",
+    "level": "BEGINNER",
+    "duration": "20 min",
+    "icon": "LIKE",
+    "tags": [
+      "WHERE",
+      "text filtering",
+      "LIKE",
+      "NOT LIKE",
+      "wildcards",
+      "IN",
+      "NOT IN",
+      "string comparison",
+      "movies"
+    ],
+    "outcomes": [
+      "Compare text values with = and !=.",
+      "Use LIKE and NOT LIKE for case-insensitive matching in SQLite.",
+      "Use % to match zero or more characters and _ to match exactly one character.",
+      "Filter text against a list with IN and NOT IN.",
+      "Write readable text conditions using quoted string literals."
+    ],
+    "sections": [
+      {
+        "heading": "Text needs quotation marks. SQL is not guessing.",
+        "body": "When a condition compares a text column with a value, put the value in single quotes, as in director = 'John Lasseter'. Without quotes, SQL may interpret the words as identifiers rather than text. Single quotes are the standard SQL string-literal style.",
+        "code": "SELECT title, director\nFROM movies\nWHERE director = 'John Lasseter';"
+      },
+      {
+        "heading": "Exact match: = and !=",
+        "body": "The equals operator (=) checks for an exact value. The not-equal operator (!=, also written <>) excludes that value. In SQLite, ordinary text equality is case-sensitive by default, so 'WALL-E' and 'wall-e' are different values. Use exact equality when spelling and case matter.",
+        "code": "-- Exact text match\nSELECT title\nFROM movies\nWHERE title = 'Toy Story';\n\n-- Exclude one exact director name\nSELECT title, director\nFROM movies\nWHERE director != 'John Lasseter';"
+      },
+      {
+        "heading": "LIKE: match a text pattern",
+        "body": "LIKE compares text against a pattern. In SQLite, LIKE is case-insensitive for ordinary ASCII letters by default, so it can match 'toy story' even when the stored title is 'Toy Story'. NOT LIKE does the opposite. Behavior can vary across database systems and settings.",
+        "code": "SELECT title\nFROM movies\nWHERE title LIKE 'toy story';\n\nSELECT title\nFROM movies\nWHERE title NOT LIKE 'toy story';"
+      },
+      {
+        "heading": "The percent sign: zero, one, or many characters",
+        "body": "The % wildcard matches any sequence of zero or more characters. Put it at the beginning, end, or both ends of a LIKE pattern. 'Toy%' finds titles beginning with Toy; '%Story' finds titles ending with Story; '%Toy%' finds titles containing Toy anywhere.",
+        "code": "SELECT title\nFROM movies\nWHERE title LIKE 'Toy%';\n\nSELECT title\nFROM movies\nWHERE title LIKE '%WALL%';"
+      },
+      {
+        "heading": "The underscore: exactly one character",
+        "body": "The _ wildcard matches exactly one character. For example, 'AN_' matches three-character strings beginning with AN, such as 'AND', but not 'AN' or 'ANOTHER'. % can match nothing; _ must match one character.",
+        "code": "SELECT title\nFROM movies\nWHERE title LIKE 'WALL-_';"
+      },
+      {
+        "heading": "IN and NOT IN also work with text",
+        "body": "IN checks whether a value equals one of the values in a list. NOT IN excludes every listed value. This is easier to read than a long chain of OR conditions. Each text value still needs quotes; commas separate the items.",
+        "code": "SELECT title, director\nFROM movies\nWHERE director IN ('John Lasseter', 'Brad Bird');\n\nSELECT title, director\nFROM movies\nWHERE director NOT IN ('John Lasseter', 'Brad Bird');"
+      },
+      {
+        "heading": "Four tasks: find the films hiding in plain text",
+        "body": "Use the movies table in SQL Lab. Task 1: Find all Toy Story movies. Task 2: Find every movie directed by John Lasseter. Task 3: Return the title and director for movies not directed by John Lasseter. Task 4: Find all titles beginning with WALL-. Try the queries yourself before checking the answer key.",
+        "code": "-- Task 1\nSELECT * FROM movies WHERE title LIKE 'Toy Story%';\n\n-- Task 2\nSELECT * FROM movies WHERE director = 'John Lasseter';\n\n-- Task 3\nSELECT title, director FROM movies WHERE director != 'John Lasseter';\n\n-- Task 4\nSELECT * FROM movies WHERE title LIKE 'WALL-%';"
+      },
+      {
+        "heading": "Answer key and common mistakes",
+        "body": "Task 1 returns Toy Story, Toy Story 2, and Toy Story 3. Task 2 returns all five John Lasseter films in the supplied dataset. Task 3 returns every other movie with its director. Task 4 returns WALL-E and WALL-G. Common mistakes: forgetting quotes around text, using = when you meant a pattern, forgetting the % wildcard, and assuming LIKE behaves identically in every database. This lab uses SQLite.",
+        "code": "WHERE title LIKE 'Toy Story%';\nWHERE director = 'John Lasseter';\nWHERE director IN ('John Lasseter', 'Brad Bird');"
+      }
+    ],
+    "challenge": {
+      "question": "Find the title and director of every movie whose title contains the word Toy, regardless of letter case. Sort titles alphabetically.",
+      "code": "SELECT title, director\nFROM movies;",
+      "answer": "SELECT title, director\nFROM movies\nWHERE title LIKE '%Toy%'\nORDER BY title ASC;",
+      "explanation": "LIKE performs a pattern match. The % wildcards allow any characters before and after Toy, and SQLite's default LIKE behavior is case-insensitive for ASCII letters. ORDER BY sorts the matching titles alphabetically."
     }
+  }
 ];
