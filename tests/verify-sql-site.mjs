@@ -13,7 +13,7 @@ assert.match(labPage,/id="sqlEditor"/);assert.match(labPage,/id="runQuery"/);ass
 assert.match(labPage,/id="challengeSelect"/);assert.match(labPage,/id="addQueryTab"/);assert.match(labPage,/id="downloadCsv"/);assert.match(labPage,/id="databaseTables"/);assert.match(labPage,/20 TABLES/);assert.match(labPage,/id="importCsvFile"/);assert.match(labPage,/id="exportDatabase"/);assert.match(labPage,/id="importWorkspaceFile"/);assert.match(labPage,/id="exportWorkspace"/);assert.match(labPage,/id="addQueryTab"/);assert.match(labPage,/id="downloadCsv"/);assert.match(labPage,/id="databaseTables"/);assert.match(labPage,/id="dialects"/);assert.match(labPage,/MySQL/);assert.match(labPage,/PostgreSQL/);
 for(const table of ["students","courses","enrollments","departments","employees","customers","products","order_items","patients","doctors","appointments","library_books","library_members","borrowings","restaurant_menu","restaurant_orders"])assert.ok(labApp.includes("CREATE TABLE "+table),`missing sample table: ${table}`);
 for(const token of ["WITH city_scores","RANK() OVER","PARTITION BY","LEFT JOIN","HAVING","CASE WHEN","sameResult"])assert.ok(labApp.includes(token),`missing practice feature: ${token}`);
-assert.equal((labApp.match(/title:"/g)||[]).length,15,"fifteen guided challenges should exist");
+assert.equal((labApp.match(/title:"/g)||[]).length,18,"eighteen guided challenges should exist");
 assert.match(prep,/lab-upgrade\.css/);assert.match(labPage,/lab-upgrade\.css/);
 assert.match(toolsPage,/SQL formatter/);assert.match(toolsPage,/CSV preview/);assert.match(toolsPage,/JSON to table/);assert.match(toolsApp,/function parseCsv/);assert.match(toolsApp,/CREATE TABLE/);assert.match(labApp,/querySchoolEditorTabs/);assert.match(labApp,/querySchoolSolvedChallenges/);assert.match(labApp,/query-school-backup\.sqlite/);assert.match(labApp,/query-school-workspace/);
 for(const page of [html,lessonsPage,pathPage,aboutPage,labPage,toolsPage]){
@@ -24,7 +24,7 @@ assert.ok(nav.includes("menuToggle")&&nav.includes("primaryNav")&&nav.includes("
 assert.match(lessonsPage,/No lessons published yet/);assert.match(pathPage,/added manually/);
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
 for(const feature of ["renderTabs","switchTab","formatSql","downloadResultsCsv","refreshDatabaseExplorer","querySchoolQueryHistory","querySchoolSavedSnippets"])assert.ok(labApp.includes(feature),`missing SQL Lab tool: ${feature}`);
-assert.ok(Array.isArray(lessons)&&lessons.length===7,"the seven manually authored SQL lessons should be published");
+assert.ok(Array.isArray(lessons)&&lessons.length===8,"the eight manually authored SQL lessons should be published");
 assert.deepEqual(Array.from(lessons,lesson=>lesson.id),["introduction-to-sql","select-queries-101","where-constraints-pt-1","where-constraints-pt-2","filtering-sorting-results","sql-review-simple-select","multi-table-queries-inner-joins"]);
 assert.match(librarySource,/BETWEEN 2000 AND 2010/);
 assert.match(librarySource,/John Lasseter/);
@@ -40,6 +40,10 @@ assert.match(librarySource,/LIMIT 2 OFFSET 2/);
 assert.match(librarySource,/International_sales > b\.Domestic_sales/);
 assert.ok(labApp.includes("CREATE TABLE north_american_cities"),"North American cities review table should be available in SQL Lab");
 assert.ok(labApp.includes("CREATE TABLE BoxOffice"),"BoxOffice JOIN practice table should be available in SQL Lab");
+assert.ok(labApp.includes("CREATE TABLE buildings"),"Buildings LEFT JOIN practice table should be available in SQL Lab");
+assert.ok(labApp.includes("CREATE TABLE studio_employees"),"Studio employees LEFT JOIN practice table should be available in SQL Lab");
+assert.match(librarySource,/LEFT JOIN studio_employees/);
+assert.match(librarySource,/WHERE e\.name IS NULL/);
 assert.match(librarySource,/INNER JOIN BoxOffice/);
 assert.match(librarySource,/Movies\.Id = BoxOffice\.Movie_id/);
 assert.match(librarySource,/Budget Dragon/);
